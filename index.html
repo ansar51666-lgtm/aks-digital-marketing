@@ -1,171 +1,78 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#050608">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AKS SMS Control</title>
 <style>
-:root{--bg:#050608;--panel:#0d121c;--panel2:#111b2b;--gold:#f5bd55;--gold2:#ffe5ae;--muted:#9da9ba;--line:#293447;--green:#4ade9a;--red:#ff707c;--blue:#75b5ff}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#17243a 0,transparent 48%),var(--bg);color:#f7f8fb;font:15px/1.5 Arial,sans-serif;min-height:100vh;padding:24px 14px}
-.wrap{max-width:900px;margin:auto}.top{text-align:center;margin:12px 0 26px}
-.logo{width:116px;height:116px;margin:0 auto 14px;border-radius:30px;display:grid;place-items:center;font-size:48px;font-weight:1000;letter-spacing:-5px;color:#251707;background:linear-gradient(145deg,#fff0c7 0%,#f5bd55 38%,#9a5c15 72%,#ffe5a8);border:1px solid #ffe2a0;box-shadow:0 20px 35px #000b,inset 0 4px 8px #fff9,inset 0 -9px 14px #5b330d;animation:turn 9s linear infinite;transform-style:preserve-3d}
-@keyframes turn{0%{transform:perspective(600px) rotateY(-18deg) rotateX(7deg)}50%{transform:perspective(600px) rotateY(18deg) rotateX(-7deg)}100%{transform:perspective(600px) rotateY(-18deg) rotateX(7deg)}}
-h1{margin:0;font-size:29px;letter-spacing:2px}h1 span{color:var(--gold)}.tag{color:var(--muted);letter-spacing:3px;font-size:10px;font-weight:bold;margin-top:5px}
-.card{background:linear-gradient(145deg,rgba(21,30,45,.98),rgba(8,12,19,.98));border:1px solid #344057;border-radius:20px;padding:22px;margin:15px 0;box-shadow:0 18px 48px #0008,inset 0 1px #ffffff0c}
-h2{font-size:16px;margin:0 0 15px;color:var(--gold2);letter-spacing:.4px}
-label{display:block;font-size:12px;color:#c3ccda;margin:12px 0 6px;font-weight:bold}
-input,textarea,select{width:100%;border:1px solid #35445d;background:linear-gradient(145deg,#080d16,#121c2b);color:#fff;border-radius:12px;padding:13px;font:inherit;outline:none;box-shadow:inset 0 4px 12px #0008,0 1px #ffffff0a}
-input:focus,textarea:focus,select:focus{border-color:#d9a94e;box-shadow:0 0 0 3px #f5bd551a,inset 0 3px 10px #0008}
-textarea{min-height:145px;resize:vertical}input[type=file]{padding:10px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:13px}.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
-.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}
-button,.button{border:0;border-radius:12px;padding:13px 18px;font-weight:800;cursor:pointer;background:linear-gradient(145deg,#ffe7ad,#e5a63d 65%,#9c641e);color:#1a1207;box-shadow:0 8px 20px #0008,inset 0 1px #fff9}
-button.secondary{background:linear-gradient(145deg,#26364d,#121c2c);color:#eaf0fa;border:1px solid #40516b;box-shadow:inset 0 1px #ffffff15}
-button.danger{background:linear-gradient(145deg,#71313b,#351820);color:#ffe8eb;border:1px solid #9c4c58}
-button:disabled{opacity:.45;cursor:not-allowed}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.stat{background:#080e18;border:1px solid #26364d;border-radius:13px;padding:13px;text-align:center}
-.stat b{display:block;font-size:23px;color:var(--gold2)}.stat span{font-size:11px;color:var(--muted)}
-.statusbox{background:#080e18;border:1px solid #26364d;border-radius:13px;padding:14px;margin-top:14px;min-height:58px}
-.statusline{display:flex;justify-content:space-between;gap:12px;align-items:center}.pill{border-radius:30px;padding:4px 10px;font-size:11px;font-weight:bold;background:#26364d;color:#d8e6fb}
-#log{max-height:220px;overflow:auto;font:12px/1.7 monospace;color:#c4cfdd;white-space:pre-wrap}
-.note{font-size:12px;color:var(--muted);margin-top:10px}.consent{display:flex;gap:10px;align-items:flex-start;color:#c7d0dc;font-size:12px;margin-top:15px}.consent input{width:auto;margin-top:3px}
-a{color:var(--gold2)}.foot{text-align:center;color:#8290a4;font-size:12px;padding:20px}
-@media(max-width:620px){.row,.row3{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.card{padding:17px}h1{font-size:24px}}
-</style>
-</head>
-<body>
-<div class="wrap">
-<header class="top">
- <div class="logo" aria-label="AKS rotating 3D logo">AKS</div>
- <h1>AKS <span>SMS CONTROL</span></h1>
- <div class="tag">SIMPLE • SECURE • RESPONSIBLE MESSAGING</div>
-</header>
-
-<section class="card">
- <h2>01 — NUMBER LIST</h2>
- <label for="numbers">Add mobile numbers (one number per line)</label>
- <textarea id="numbers" placeholder="03333997576&#10;03001234567&#10;+923001234567"></textarea>
- <div class="row">
-  <div><label for="file">Upload number file (.txt or .csv)</label><input id="file" type="file" accept=".txt,.csv,text/plain,text/csv"></div>
-  <div><label>Total numbers</label><input id="total" value="0" readonly></div>
- </div>
- <div class="btns"><button class="secondary" id="countBtn">Count / Validate Numbers</button><button class="danger" id="clearBtn">Clear All</button></div>
- <p class="note">Duplicate entries are removed before sending. Use only numbers that have explicitly opted in to receive your messages.</p>
-</section>
-
-<section class="card">
- <h2>02 — MESSAGE COMPOSER</h2>
- <label for="message">Type your SMS</label>
- <textarea id="message" maxlength="1000" placeholder="Type your message here..."></textarea>
- <div class="statusline"><span class="note" id="chars">0 characters</span><span class="pill">SMS message</span></div>
-</section>
-
-<section class="card">
- <h2>03 — SENDING SETTINGS</h2>
- <div class="row3">
-  <div><label for="sim">Gateway SIM</label><select id="sim"><option value="sim1">SIM 1</option><option value="sim2">SIM 2</option></select></div>
-  <div><label for="limit">SMS limit for selected SIM</label><input id="limit" type="number" min="1" max="85" value="85"></div>
-  <div><label for="delay">Delay between SMS (seconds)</label><input id="delay" type="number" min="5" max="3600" value="30"></div>
- </div>
- <p class="note">SIM selection and per-SIM limits are sent to your secure backend. The gateway must support the selected SIM. This page does not expose or store your TextBee API token.</p>
- <label class="consent"><input id="consent" type="checkbox"><span>I confirm every number in this list has consented to receive this message, and I will respect opt-outs and applicable messaging rules.</span></label>
- <div class="btns"><button id="startBtn">▶ Start All</button><button class="secondary" id="pauseBtn" disabled>Ⅱ Pause</button><button class="danger" id="stopBtn" disabled>■ Stop</button></div>
-</section>
-
-<section class="card">
- <h2>04 — LIVE STATUS</h2>
- <div class="stats">
-  <div class="stat"><b id="sTotal">0</b><span>Total</span></div>
-  <div class="stat"><b id="sSent">0</b><span>Sent</span></div>
-  <div class="stat"><b id="sFailed">0</b><span>Failed</span></div>
-  <div class="stat"><b id="sLeft">0</b><span>Remaining</span></div>
- </div>
- <div class="statusbox"><div class="statusline"><strong id="state">Ready</strong><span class="pill" id="current">No active job</span></div><div id="log">Waiting to start.</div></div>
-</section>
-
-<section class="card">
- <h2>05 — CONTACT AKS</h2>
- <a class="button" href="https://wa.me/923333997576" target="_blank" rel="noopener">WhatsApp: 03333997576 ↗</a>
-</section>
-<div class="foot">© <span id="year"></span> AKS SMS Control. Send messages responsibly.</div>
-</div>
-
+:root{color-scheme:dark;--bg:#07111f;--panel:#101f33;--line:#263b55;--txt:#eef5ff;--muted:#a8bad0;--blue:#2584ff;--red:#ff626d;--green:#31c48d}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(140deg,#07101d,#10243b);font:15px system-ui;color:var(--txt)}
+main{max-width:980px;margin:auto;padding:20px}.top,.card{border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:18px;margin-bottom:14px}
+.top{background:#102039}h1{margin:0 0 5px;font-size:28px;letter-spacing:3px}.muted{color:var(--muted)}h2{font-size:18px;margin:0 0 14px}
+label{display:block;margin:10px 0 6px;color:var(--muted)}textarea,input,select{width:100%;background:#091525;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit}
+textarea{min-height:120px;resize:vertical}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.row{display:flex;gap:10px;flex-wrap:wrap}.row>div{flex:1;min-width:130px}
+button{border:0;border-radius:10px;padding:12px 16px;font-weight:750;cursor:pointer;margin:7px 6px 0 0;background:var(--blue);color:white}button.gray{background:#344961}button.red{background:#a92f3d}button:disabled{opacity:.45;cursor:not-allowed}
+.count{font-size:25px;font-weight:800}.good{color:var(--green)}.bad{color:var(--red)}.list{max-height:160px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:#091525;padding:10px;border-radius:10px;min-height:46px}
+.check{display:flex;gap:9px;align-items:flex-start}.check input{width:auto;margin-top:4px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.stat{background:#091525;border:1px solid var(--line);border-radius:12px;padding:12px}.stat b{font-size:24px;display:block}
+#log{max-height:220px;overflow:auto}.entry{padding:8px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+@media(max-width:650px){main{padding:12px}.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
+</style></head>
+<body><main>
+<header class="top"><h1>AKS</h1><h2>AKS SMS CONTROL</h2><div class="muted">SIMPLE • SECURE • RESPONSIBLE MESSAGING</div><div id="health" class="muted">Checking secure gateway…</div></header>
+<section class="card"><h2>01 — NUMBER LIST</h2>
+<label for="numbers">Add mobile numbers (one per line)</label><textarea id="numbers" placeholder="03001234567&#10;03111234567"></textarea>
+<label for="file">Upload number file (.txt or .csv)</label><input id="file" type="file" accept=".txt,.csv">
+<div class="row"><div><label for="total">Total numbers</label><input id="total" value="0" readonly></div><div style="align-self:end"><button id="validate">Count / Validate Numbers</button><button class="gray" id="clear">Clear All</button></div></div>
+<div class="grid">
+<div><div class="count good" id="validCount">0</div><b>Valid numbers</b><div class="list" id="validList">No valid numbers</div></div>
+<div><div class="count bad" id="invalidCount">0</div><b>Invalid numbers</b><div class="list" id="invalidList">No invalid numbers</div></div>
+</div><p class="muted">Duplicates are removed. Format validation does not confirm that a number is active. Only message recipients who have opted in.</p></section>
+<section class="card"><h2>02 — MESSAGE COMPOSER</h2><label for="message">Type your SMS</label><textarea id="message" maxlength="2000" placeholder="Write your message…"></textarea><div class="muted"><span id="chars">0</span> characters</div></section>
+<section class="card"><h2>03 — SENDING SETTINGS</h2>
+<div class="row"><div><label for="sim">Gateway SIM</label><select id="sim"><option value="0">SIM 1 (default SIM)</option><option value="1">SIM 2 (if supported by gateway)</option></select></div>
+<div><label for="limit">SMS limit for selected SIM</label><input id="limit" type="number" min="1" max="100" value="20"></div>
+<div><label for="delay">Delay between SMS (seconds)</label><input id="delay" type="number" min="5" max="3600" value="30"></div></div>
+<p class="muted">SIM routing depends on the Android phone and TextBee gateway configuration. A successful API response means accepted/queued, not necessarily delivered.</p>
+<label class="check"><input id="consent" type="checkbox"><span>I confirm every number has explicitly opted in to receive this message, and I will respect opt-outs and applicable messaging rules.</span></label>
+<button id="start">▶ Start All</button><button class="gray" id="pause" disabled>Ⅱ Pause</button><button class="red" id="stop" disabled>■ Stop</button>
+<div class="muted" id="progress">Ready. No active job.</div></section>
+<section class="card"><h2>04 — LIVE STATUS</h2><div class="stats">
+<div class="stat"><b id="sTotal">0</b><span class="muted">Total</span></div><div class="stat"><b id="sSent">0</b><span class="muted">Sent/accepted</span></div><div class="stat"><b id="sFailed">0</b><span class="muted">Failed</span></div><div class="stat"><b id="sRemain">0</b><span class="muted">Remaining</span></div></div><p id="status" class="muted">Waiting to start.</p><div class="list" id="log">No activity yet.</div></section>
+<section class="card"><h2>05 — CONTACT AKS</h2><a href="https://wa.me/923333997576" target="_blank" rel="noopener" style="color:#65b7ff">WhatsApp: 03333997576 ↗</a></section>
+<footer class="muted" style="text-align:center;padding:8px">© AKS SMS Control. Send messages responsibly.</footer>
+</main>
 <script>
-/*
-  SECURITY: Keep the TextBee API token on your server only.
-  Configure these same-origin backend routes on your server:
-    POST /api/sms/send
-  Expected JSON body:
-    { phone, message, sim: "sim1"|"sim2", campaignId }
-  Expected JSON response:
-    { success: true } or { success: false, error: "..." }
-  Your backend must enforce authorization, consent, rate limits,
-  SIM availability and provider response validation.
-  Do not put the TextBee API token in this file.
-*/
+/* Set this to your deployed private backend URL. Never place the TextBee API key here. */
+const API_BASE="https://YOUR-BACKEND-URL.example.com";
 const $=id=>document.getElementById(id);
-let list=[],sent=0,failed=0,index=0,running=false,paused=false,jobId=0;
-let timer=null;
-function extractNumbers(text){
- const found=text.match(/\+?\d[\d\s().-]{7,}\d/g)||[];
- return [...new Set(found.map(v=>v.replace(/[^\d+]/g,"")).filter(v=>/^\+?\d{10,15}$/.test(v)))];
-}
-function refresh(){
- $('total').value=list.length;$('sTotal').textContent=list.length;
- $('sSent').textContent=sent;$('sFailed').textContent=failed;
- $('sLeft').textContent=Math.max(0,list.length-sent-failed);
-}
-function log(s){$('log').textContent=new Date().toLocaleTimeString()+"  "+s+"\n"+$('log').textContent}
-function prepare(){list=extractNumbers($('numbers').value);refresh();$('state').textContent=list.length+" valid unique numbers";return list.length}
-$('numbers').addEventListener('input',prepare);
-$('countBtn').onclick=()=>{prepare();log("Number list validated.")};
-$('file').addEventListener('change',async e=>{
- const f=e.target.files[0];if(!f)return;
- $('numbers').value+=($('numbers').value.trim()?"\n":"")+await f.text();
- prepare();log("Imported "+f.name);
-});
-$('message').addEventListener('input',()=>$('chars').textContent=$('message').value.length+" characters");
-$('clearBtn').onclick=()=>{
- if(running){alert("Stop the sending job before clearing the list.");return}
- $('numbers').value="";$('message').value="";$('file').value="";
- list=[];sent=0;failed=0;index=0;refresh();$('state').textContent="Cleared";$('log').textContent="List cleared.";
-};
-function setRunning(v){running=v;$('startBtn').disabled=v;$('pauseBtn').disabled=!v;$('stopBtn').disabled=!v}
-function wait(ms){return new Promise(resolve=>timer=setTimeout(resolve,ms))}
-async function sendLoop(id){
- while(running&&id===jobId&&index<list.length){
-  if(paused){await wait(500);continue}
-  const phone=list[index],sim=$('sim').value,message=$('message').value.trim();
-  $('current').textContent=(index+1)+" / "+list.length+" • "+sim.toUpperCase();
-  try{
-   const r=await fetch("/api/sms/send",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({phone,message,sim,campaignId:"aks-"+id})});
-   let data={};try{data=await r.json()}catch(_){}
-   if(!r.ok||data.success===false)throw new Error(data.error||("Backend error "+r.status));
-   sent++;log("SENT  "+phone+" via "+sim.toUpperCase());
-  }catch(err){
-   failed++;log("FAILED "+phone+" — "+err.message);
-   if(err instanceof TypeError){log("Backend unavailable. Sending stopped; configure /api/sms/send on a secure server.");running=false;break}
-  }
-  index++;refresh();
-  if(index<list.length&&running)await wait(Math.max(5,Math.min(3600,Number($('delay').value)||30))*1000);
- }
- if(id===jobId){setRunning(false);$('state').textContent=running?"Completed":"Stopped / backend unavailable";$('current').textContent="Job finished";log("Job ended. Sent: "+sent+", failed: "+failed);}
-}
-$('startBtn').onclick=()=>{
- prepare();
- const msg=$('message').value.trim();
- if(!list.length)return alert("Add at least one valid number.");
- if(!msg)return alert("Type your SMS first.");
- if(!$('consent').checked)return alert("Confirm recipient consent before sending.");
+let valid=[],invalid=[],paused=false,stopped=false,running=false;
+const norm=x=>{let n=String(x).trim().replace(/[^\d+]/g,"");if(n.startsWith("+92"))n="0"+n.slice(3);else if(n.startsWith("0092"))n="0"+n.slice(4);return /^03\d{9}$/.test(n)?"+92"+n.slice(1):null};
+function addText(t){const seen=new Set([...valid,...invalid]);for(const raw of t.split(/[\s,;]+/).filter(Boolean)){const n=norm(raw);const key=n||raw;if(seen.has(key))continue;seen.add(key);if(n)valid.push(n);else invalid.push(raw)}render()}
+function render(){$("validCount").textContent=valid.length;$("invalidCount").textContent=invalid.length;$("validList").textContent=valid.join("\n")||"No valid numbers";$("invalidList").textContent=invalid.join("\n")||"No invalid numbers";$("total").value=valid.length+invalid.length;$("sTotal").textContent=valid.length;$("sRemain").textContent=valid.length}
+function log(t){if($("log").textContent==="No activity yet.")$("log").textContent="";let d=document.createElement("div");d.className="entry";d.textContent=new Date().toLocaleTimeString()+" — "+t;$("log").prepend(d)}
+$("validate").onclick=()=>addText($("numbers").value);
+$("file").onchange=async e=>{const f=e.target.files[0];if(f)addText(await f.text())};
+$("message").oninput=()=>$("chars").textContent=$("message").value.length;
+$("clear").onclick=()=>{if(running)return;valid=[];invalid=[];$("numbers").value="";$("file").value="";$("log").textContent="No activity yet.";render();$("sSent").textContent="0";$("sFailed").textContent="0";$("status").textContent="Waiting to start."};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+$("pause").onclick=()=>{paused=!paused;$("pause").textContent=paused?"▶ Resume":"Ⅱ Pause";$("status").textContent=paused?"Paused":"Resumed"};
+$("stop").onclick=()=>{stopped=true;paused=false;$("status").textContent="Stopping after current request…"};
+$("start").onclick=async()=>{
  if(running)return;
- if(index>=list.length){sent=0;failed=0;index=0;refresh()}
- jobId++;paused=false;setRunning(true);$('state').textContent="Sending";log("Started campaign using "+$('sim').value.toUpperCase());sendLoop(jobId);
+ if(!API_BASE.startsWith("https://")||API_BASE.includes("YOUR-BACKEND")){alert("Set API_BASE to your deployed backend URL in this file first.");return}
+ if(!valid.length){alert("Add and validate numbers first.");return}
+ if(!$("message").value.trim()){alert("Type your SMS first.");return}
+ if(!$("consent").checked){alert("Confirm recipient consent first.");return}
+ if(!confirm(`Send this message to ${valid.length} opted-in numbers?`))return;
+ running=true;paused=false;stopped=false;$("start").disabled=true;$("pause").disabled=false;$("stop").disabled=false;
+ let sent=0,failed=0,processed=0;const cap=Math.max(1,Math.min(100,Number($("limit").value)||20));const delay=Math.max(5,Math.min(3600,Number($("delay").value)||30))*1000;
+ try{for(let i=0;i<valid.length&&i<cap;i++){
+ while(paused&&!stopped)await wait(300);if(stopped)break;
+ const number=valid[i];$("status").textContent=`Processing ${i+1}/${Math.min(valid.length,cap)} — ${number}`;
+ try{const r=await fetch(API_BASE+"/api/send",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({number,message:$("message").value,simSlotIndex:Number($("sim").value)})});const d=await r.json();if(!r.ok)throw Error(d.error||"Gateway error");sent++;log(`Accepted by TextBee: ${number} · Batch ${d.batchId||"n/a"}`)}catch(e){failed++;log(`Failed: ${number} · ${e.message}`)}
+ processed++;$("sSent").textContent=sent;$("sFailed").textContent=failed;$("sRemain").textContent=Math.max(0,Math.min(valid.length,cap)-processed);
+ if(i<Math.min(valid.length,cap)-1&&!stopped)await wait(delay);
+ }}finally{running=false;$("start").disabled=false;$("pause").disabled=true;$("stop").disabled=true;$("pause").textContent="Ⅱ Pause";$("status").textContent=`Finished / stopped · Accepted ${sent} · Failed ${failed}`;$("progress").textContent=stopped?"Stopped by user.":"Job completed."}
 };
-$('pauseBtn').onclick=()=>{paused=!paused;$('pauseBtn').textContent=paused?"▶ Resume":"Ⅱ Pause";$('state').textContent=paused?"Paused":"Sending";log(paused?"Paused":"Resumed")};
-$('stopBtn').onclick=()=>{running=false;paused=false;jobId++;setRunning(false);$('state').textContent="Stopped";$('current').textContent="Stopped by user";log("Stopped by user.")};
-$('year').textContent=new Date().getFullYear();prepare();
-</script>
-</body>
-</html>
+fetch(API_BASE+"/api/health").then(r=>r.json()).then(d=>$("health").textContent=d.apiKeyConfigured?"Gateway online · TextBee key configured":"Gateway online · API key missing").catch(()=>$("health").textContent="Gateway not connected — configure backend URL");
+render();
+</script></body></html>
