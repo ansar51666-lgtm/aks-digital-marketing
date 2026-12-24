@@ -2,275 +2,170 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#050608">
-<meta name="description" content="AKS Digital Marketing — creative design, websites, SEO and digital marketing solutions.">
-<title>AKS | Digital Marketing</title>
+<title>AKS SMS Control</title>
 <style>
-:root{
-  --bg:#050608;--panel:#0d1017;--panel2:#111722;--line:rgba(255,255,255,.11);
-  --gold:#f5bd55;--gold2:#ffe2a0;--muted:#aab2c0;--white:#f7f8fb;
-  --blue:#65a8ff;--shadow:0 24px 70px rgba(0,0,0,.55);
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,Arial,Helvetica,sans-serif;line-height:1.6;overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-button{font:inherit}
-.container{width:min(1160px,92%);margin:auto}
-.ambient{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden;background:
- radial-gradient(ellipse at 15% 12%,rgba(35,83,145,.17),transparent 34%),
- radial-gradient(ellipse at 88% 36%,rgba(193,135,47,.10),transparent 31%),
- radial-gradient(ellipse at 50% 100%,rgba(27,69,117,.13),transparent 38%)}
-.ambient:before,.ambient:after{content:"";position:absolute;width:420px;height:420px;border:1px solid rgba(245,189,85,.10);border-radius:50%;filter:blur(.2px)}
-.ambient:before{top:8%;right:-240px;box-shadow:0 0 80px rgba(65,139,255,.08),inset 0 0 70px rgba(65,139,255,.06)}
-.ambient:after{bottom:-260px;left:-180px;box-shadow:0 0 90px rgba(245,189,85,.07)}
-header{position:sticky;top:0;z-index:20;background:rgba(5,6,8,.82);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
-.nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.5px}
-.brand-mark{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:#17110a;font-size:23px;background:linear-gradient(145deg,#fff0c5,#e4a637 52%,#8b5718);box-shadow:0 7px 25px rgba(245,189,85,.25),inset 0 2px 2px #fff}
-.brand-name{font-size:25px;line-height:1}.brand-name span{color:var(--gold)}
-.brand small{display:block;color:var(--muted);font-size:10px;font-weight:600;letter-spacing:2px;margin-top:5px}
-nav{display:flex;align-items:center;gap:8px}
-nav a{padding:10px 14px;color:#c7ced9;font-size:13px;border-radius:30px;transition:.25s}
-nav a:hover{color:var(--gold2);background:rgba(245,189,85,.09)}
-.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 19px;border-radius:30px;font-weight:800;font-size:13px;color:#17110a;background:linear-gradient(135deg,#ffe4a5,#e5a83d 65%,#b87820);box-shadow:0 8px 25px rgba(223,160,54,.19),inset 0 1px 1px rgba(255,255,255,.8);border:1px solid rgba(255,231,179,.7);transition:.25s}
-.btn:hover,.nav-cta:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(223,160,54,.28)}
-.menu-btn{display:none;background:#111722;border:1px solid var(--line);color:white;border-radius:12px;padding:9px 12px;font-size:21px}
-.hero{min-height:650px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:40px;padding:72px 0 62px}
-.eyebrow{display:inline-flex;align-items:center;gap:9px;padding:8px 13px;border:1px solid rgba(245,189,85,.28);border-radius:30px;color:var(--gold2);background:rgba(245,189,85,.06);font-size:11px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase}
-.dot{width:7px;height:7px;border-radius:50%;background:#69e0a1;box-shadow:0 0 12px #69e0a1}
-h1{font-size:clamp(43px,6vw,76px);line-height:1.03;letter-spacing:-2.7px;margin:24px 0 20px;font-weight:950}
-h1 .gold{background:linear-gradient(110deg,#fff0c5 0%,#f5bd55 45%,#a96b1d 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 12px 45px rgba(245,189,85,.12)}
-.hero-copy{max-width:560px;color:#b5bdca;font-size:17px;line-height:1.8}
-.hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
-.btn.outline{background:rgba(255,255,255,.035);color:#f4f5f8;border:1px solid rgba(255,255,255,.17);box-shadow:none}
-.trust{display:flex;gap:24px;flex-wrap:wrap;margin-top:36px;color:#9ea8b8;font-size:12px}
-.trust b{color:#f4f5f8}
-.hero-art{position:relative;min-height:470px;display:grid;place-items:center;perspective:1000px}
-.orbit{position:absolute;width:min(420px,90vw);aspect-ratio:1;border:1px solid rgba(91,158,255,.35);border-radius:50%;transform:rotateX(67deg) rotateZ(-22deg);box-shadow:0 0 55px rgba(61,138,255,.12),inset 0 0 45px rgba(61,138,255,.08)}
-.orbit.two{width:min(350px,78vw);border-color:rgba(245,189,85,.35);transform:rotateX(67deg) rotateZ(35deg)}
-.globe{width:270px;height:270px;border-radius:50%;position:relative;display:grid;place-items:center;transform:rotateY(-18deg) rotateX(8deg);background:
- radial-gradient(circle at 32% 25%,rgba(255,255,255,.85),transparent 5%),
- radial-gradient(circle at 35% 30%,#315f91 0%,#102d50 35%,#07111f 70%);
- border:1px solid rgba(133,190,255,.55);box-shadow:inset -28px -25px 50px #02060d,inset 15px 12px 35px rgba(95,171,255,.35),0 35px 80px rgba(0,0,0,.65),0 0 65px rgba(55,139,255,.23)}
-.globe:before{content:"";position:absolute;inset:13px;border-radius:50%;border:1px solid rgba(135,194,255,.35);background:repeating-linear-gradient(0deg,transparent 0 28px,rgba(108,174,255,.13) 29px 30px),repeating-linear-gradient(90deg,transparent 0 28px,rgba(108,174,255,.12) 29px 30px);mask-image:radial-gradient(circle,#000 50%,transparent 72%)}
-.globe:after{content:"✦";font-size:105px;color:#e9bd64;text-shadow:0 0 35px rgba(245,189,85,.75),0 10px 30px #000;z-index:1}
-.float-card{position:absolute;padding:13px 16px;border-radius:15px;background:linear-gradient(145deg,rgba(27,37,53,.96),rgba(8,12,19,.95));border:1px solid rgba(255,255,255,.14);box-shadow:var(--shadow);backdrop-filter:blur(10px);font-size:12px;color:#dce4f1}
-.float-card strong{display:block;color:var(--gold2);font-size:18px}
-.float-card.one{top:13%;left:0;transform:rotateY(12deg) rotateZ(-5deg)}
-.float-card.two{right:0;bottom:18%;transform:rotateY(-12deg) rotateZ(5deg)}
-.float-card.three{left:7%;bottom:5%;color:#8fc0ff}
-.section{padding:82px 0}
-.section-head{text-align:center;max-width:650px;margin:0 auto 42px}
-.kicker{color:var(--gold);font-size:11px;letter-spacing:2.5px;font-weight:900;text-transform:uppercase}
-h2{font-size:clamp(30px,4vw,45px);line-height:1.15;margin:10px 0 12px;letter-spacing:-1px}
-.section-head p{color:var(--muted);margin:0}
-.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:15px}
-.service{min-height:220px;padding:24px 18px;border-radius:19px;background:linear-gradient(145deg,#151d2b,#090d14 72%);border:1px solid rgba(255,255,255,.10);box-shadow:0 15px 35px rgba(0,0,0,.32),inset 0 1px rgba(255,255,255,.08);transition:.3s;position:relative;overflow:hidden}
-.service:before{content:"";position:absolute;width:130px;height:130px;border-radius:50%;background:rgba(245,189,85,.09);filter:blur(30px);right:-60px;top:-60px}
-.service:hover{transform:translateY(-9px) rotateX(3deg);border-color:rgba(245,189,85,.4);box-shadow:0 22px 45px rgba(0,0,0,.5),0 0 25px rgba(245,189,85,.08)}
-.icon3d{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:27px;margin-bottom:22px;background:linear-gradient(145deg,#293c59,#0c1422);box-shadow:inset 0 1px 1px rgba(255,255,255,.24),0 9px 20px rgba(0,0,0,.4);border:1px solid rgba(130,177,242,.22)}
-.service h3{font-size:17px;margin:0 0 8px}.service p{font-size:13px;color:#aab4c4;margin:0}
-.about-wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center}
-.about-visual{min-height:330px;border-radius:25px;border:1px solid rgba(245,189,85,.24);background:radial-gradient(circle at 50% 38%,rgba(61,123,197,.28),transparent 48%),linear-gradient(145deg,#151c29,#080b11);box-shadow:var(--shadow);display:grid;place-items:center;position:relative;overflow:hidden}
-.about-visual:before{content:"";position:absolute;width:230px;height:230px;border-radius:50%;border:1px solid rgba(245,189,85,.4);box-shadow:0 0 65px rgba(245,189,85,.13),inset 0 0 55px rgba(76,139,222,.14)}
-.about-logo{font-size:86px;font-weight:950;letter-spacing:-8px;color:#f2c36b;text-shadow:0 4px 0 #79501e,0 12px 25px #000,0 0 35px rgba(245,189,85,.35);z-index:1}
-.about-content p{color:#aeb8c7}
-.checks{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:24px}
-.checks span{font-size:13px;color:#dbe1ea}.checks i{font-style:normal;color:var(--gold);margin-right:8px}
-.portfolio{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
-.project{min-height:185px;border-radius:18px;padding:22px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(145deg,#18263b,#0a0f18);border:1px solid rgba(255,255,255,.12);box-shadow:0 15px 30px rgba(0,0,0,.32);transition:.3s;position:relative;overflow:hidden}
-.project:before{content:"";position:absolute;width:180px;height:180px;border-radius:50%;top:-75px;right:-55px;background:radial-gradient(circle,rgba(76,147,255,.32),transparent 68%)}
-.project:nth-child(even):before{background:radial-gradient(circle,rgba(245,189,85,.25),transparent 68%)}
-.project:hover{transform:translateY(-7px);border-color:rgba(245,189,85,.4)}
-.project .p-icon{font-size:35px;margin-bottom:auto;filter:drop-shadow(0 8px 8px #000)}
-.project h3{margin:20px 0 3px;font-size:17px}.project p{margin:0;color:#aeb8c7;font-size:12px}
-.contact-box{display:grid;grid-template-columns:1fr auto;align-items:center;gap:25px;padding:35px;border-radius:24px;background:linear-gradient(120deg,#151c28,#0b1019);border:1px solid rgba(245,189,85,.25);box-shadow:var(--shadow)}
-.contact-box p{color:#aeb8c7;margin:5px 0 0}
-.contact-details{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px;color:#cbd3df;font-size:14px}
-footer{padding:28px 0;border-top:1px solid var(--line);color:#8792a3;font-size:12px}
-.footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-footer a{color:#d9b66f}
-@media(max-width:900px){.grid{grid-template-columns:repeat(3,1fr)}.portfolio{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr;gap:5px;padding-top:55px}.hero-art{min-height:390px}.about-wrap{grid-template-columns:1fr}.about-visual{min-height:260px}}
-@media(max-width:650px){
- .nav{height:68px}.menu-btn{display:block}nav{display:none;position:absolute;top:68px;left:4%;right:4%;padding:12px;background:#0d121c;border:1px solid var(--line);border-radius:16px;flex-direction:column;align-items:stretch}nav.open{display:flex}nav a{padding:12px}
- .nav-cta{display:none}.brand-name{font-size:22px}
- .hero{padding:45px 0 35px;min-height:auto}h1{letter-spacing:-1.7px}.hero-copy{font-size:15px}.hero-art{min-height:330px}.globe{width:215px;height:215px}.globe:after{font-size:82px}.float-card{font-size:10px;padding:10px}.float-card strong{font-size:15px}
- .section{padding:60px 0}.grid{grid-template-columns:repeat(2,1fr);gap:11px}.service{min-height:195px;padding:18px 14px}.service h3{font-size:15px}.service p{font-size:12px}.portfolio{gap:11px}.project{min-height:160px;padding:17px}.contact-box{grid-template-columns:1fr;padding:25px}.checks{grid-template-columns:1fr 1fr}
-}
-@media(max-width:380px){.grid{grid-template-columns:1fr 1fr}.trust{gap:12px}.checks{grid-template-columns:1fr}}
-
-/* SMS panel */
-.sms-panel{padding:30px;border-radius:24px;background:linear-gradient(145deg,#151d2a,#080c13);border:1px solid rgba(245,189,85,.28);box-shadow:var(--shadow)}
-.sms-panel .intro{color:var(--muted);margin:0 0 22px}
-.sms-form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.sms-field{display:flex;flex-direction:column;gap:7px}
-.sms-field.full{grid-column:1/-1}
-.sms-field label{font-size:13px;font-weight:800;color:#e8edf5}
-.sms-field input,.sms-field textarea{width:100%;border:1px solid rgba(255,255,255,.15);background:#080d15;color:#fff;border-radius:12px;padding:13px 14px;font:inherit;outline:none}
-.sms-field input:focus,.sms-field textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(245,189,85,.1)}
-.sms-field textarea{min-height:125px;resize:vertical}
-.sms-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px}
-.sms-status{margin-top:17px;padding:13px 15px;border-radius:12px;background:#080d15;border:1px solid var(--line);color:#c5cfdd;font-size:13px;white-space:pre-wrap;min-height:48px}
-.sms-note{font-size:12px;color:#9da9ba;margin-top:13px}
-.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
-@media(max-width:650px){.sms-panel{padding:20px}.sms-form{grid-template-columns:1fr}.sms-field.full{grid-column:auto}}
-
+:root{--bg:#050608;--panel:#0d121c;--panel2:#111b2b;--gold:#f5bd55;--gold2:#ffe5ae;--muted:#9da9ba;--line:#293447;--green:#4ade9a;--red:#ff707c;--blue:#75b5ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#17243a 0,transparent 48%),var(--bg);color:#f7f8fb;font:15px/1.5 Arial,sans-serif;min-height:100vh;padding:24px 14px}
+.wrap{max-width:900px;margin:auto}.top{text-align:center;margin:12px 0 26px}
+.logo{width:116px;height:116px;margin:0 auto 14px;border-radius:30px;display:grid;place-items:center;font-size:48px;font-weight:1000;letter-spacing:-5px;color:#251707;background:linear-gradient(145deg,#fff0c7 0%,#f5bd55 38%,#9a5c15 72%,#ffe5a8);border:1px solid #ffe2a0;box-shadow:0 20px 35px #000b,inset 0 4px 8px #fff9,inset 0 -9px 14px #5b330d;animation:turn 9s linear infinite;transform-style:preserve-3d}
+@keyframes turn{0%{transform:perspective(600px) rotateY(-18deg) rotateX(7deg)}50%{transform:perspective(600px) rotateY(18deg) rotateX(-7deg)}100%{transform:perspective(600px) rotateY(-18deg) rotateX(7deg)}}
+h1{margin:0;font-size:29px;letter-spacing:2px}h1 span{color:var(--gold)}.tag{color:var(--muted);letter-spacing:3px;font-size:10px;font-weight:bold;margin-top:5px}
+.card{background:linear-gradient(145deg,rgba(21,30,45,.98),rgba(8,12,19,.98));border:1px solid #344057;border-radius:20px;padding:22px;margin:15px 0;box-shadow:0 18px 48px #0008,inset 0 1px #ffffff0c}
+h2{font-size:16px;margin:0 0 15px;color:var(--gold2);letter-spacing:.4px}
+label{display:block;font-size:12px;color:#c3ccda;margin:12px 0 6px;font-weight:bold}
+input,textarea,select{width:100%;border:1px solid #35445d;background:linear-gradient(145deg,#080d16,#121c2b);color:#fff;border-radius:12px;padding:13px;font:inherit;outline:none;box-shadow:inset 0 4px 12px #0008,0 1px #ffffff0a}
+input:focus,textarea:focus,select:focus{border-color:#d9a94e;box-shadow:0 0 0 3px #f5bd551a,inset 0 3px 10px #0008}
+textarea{min-height:145px;resize:vertical}input[type=file]{padding:10px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:13px}.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}
+button,.button{border:0;border-radius:12px;padding:13px 18px;font-weight:800;cursor:pointer;background:linear-gradient(145deg,#ffe7ad,#e5a63d 65%,#9c641e);color:#1a1207;box-shadow:0 8px 20px #0008,inset 0 1px #fff9}
+button.secondary{background:linear-gradient(145deg,#26364d,#121c2c);color:#eaf0fa;border:1px solid #40516b;box-shadow:inset 0 1px #ffffff15}
+button.danger{background:linear-gradient(145deg,#71313b,#351820);color:#ffe8eb;border:1px solid #9c4c58}
+button:disabled{opacity:.45;cursor:not-allowed}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.stat{background:#080e18;border:1px solid #26364d;border-radius:13px;padding:13px;text-align:center}
+.stat b{display:block;font-size:23px;color:var(--gold2)}.stat span{font-size:11px;color:var(--muted)}
+.statusbox{background:#080e18;border:1px solid #26364d;border-radius:13px;padding:14px;margin-top:14px;min-height:58px}
+.statusline{display:flex;justify-content:space-between;gap:12px;align-items:center}.pill{border-radius:30px;padding:4px 10px;font-size:11px;font-weight:bold;background:#26364d;color:#d8e6fb}
+#log{max-height:220px;overflow:auto;font:12px/1.7 monospace;color:#c4cfdd;white-space:pre-wrap}
+.note{font-size:12px;color:var(--muted);margin-top:10px}.consent{display:flex;gap:10px;align-items:flex-start;color:#c7d0dc;font-size:12px;margin-top:15px}.consent input{width:auto;margin-top:3px}
+a{color:var(--gold2)}.foot{text-align:center;color:#8290a4;font-size:12px;padding:20px}
+@media(max-width:620px){.row,.row3{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.card{padding:17px}h1{font-size:24px}}
 </style>
 </head>
 <body>
-<div class="ambient"></div>
-<header>
- <div class="container nav">
-  <a class="brand" href="#home"><span class="brand-mark">✦</span><span class="brand-name">AKS<span>.</span><small>DIGITAL MARKETING</small></span></a>
-  <button class="menu-btn" aria-label="Open menu" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
-  <nav>
-   <a href="#home" onclick="closeMenu()">Home</a><a href="#about" onclick="closeMenu()">About</a>
-   <a href="#services" onclick="closeMenu()">Services</a><a href="#portfolio" onclick="closeMenu()">Portfolio</a>
-   <a href="#sms-online" onclick="closeMenu()">SMS Online</a><a href="#contact" onclick="closeMenu()">Contact</a>
-  </nav>
-  <a class="nav-cta" href="#contact">Let's Talk ↗</a>
- </div>
+<div class="wrap">
+<header class="top">
+ <div class="logo" aria-label="AKS rotating 3D logo">AKS</div>
+ <h1>AKS <span>SMS CONTROL</span></h1>
+ <div class="tag">SIMPLE • SECURE • RESPONSIBLE MESSAGING</div>
 </header>
 
-<main>
-<section class="container hero" id="home">
- <div>
-  <span class="eyebrow"><span class="dot"></span> International Digital Marketing</span>
-  <h1>BUILD YOUR<br>BRAND. <span class="gold">GROW</span><br>YOUR BUSINESS.</h1>
-  <p class="hero-copy">Your success is our mission. Build a powerful online presence with creative design, smart digital strategies and professional marketing solutions.</p>
-  <div class="hero-actions">
-   <a class="btn" href="#services">Explore Services&nbsp; ↗</a>
-   <a class="btn outline" href="#contact">Contact Us</a>
-  </div>
-  <div class="trust"><span>✦ <b>Creative</b> solutions</span><span>✦ <b>Modern</b> design</span><span>✦ <b>Worldwide</b> reach</span></div>
+<section class="card">
+ <h2>01 — NUMBER LIST</h2>
+ <label for="numbers">Add mobile numbers (one number per line)</label>
+ <textarea id="numbers" placeholder="03333997576&#10;03001234567&#10;+923001234567"></textarea>
+ <div class="row">
+  <div><label for="file">Upload number file (.txt or .csv)</label><input id="file" type="file" accept=".txt,.csv,text/plain,text/csv"></div>
+  <div><label>Total numbers</label><input id="total" value="0" readonly></div>
  </div>
- <div class="hero-art" aria-label="Abstract 3D digital globe">
-  <div class="orbit"></div><div class="orbit two"></div><div class="globe"></div>
-  <div class="float-card one">✦ DIGITAL PRESENCE<strong>Stand Out Online</strong></div>
-  <div class="float-card two">↗ BRAND GROWTH<strong>Reach More People</strong></div>
-  <div class="float-card three">● DESIGN • STRATEGY • GROWTH</div>
- </div>
+ <div class="btns"><button class="secondary" id="countBtn">Count / Validate Numbers</button><button class="danger" id="clearBtn">Clear All</button></div>
+ <p class="note">Duplicate entries are removed before sending. Use only numbers that have explicitly opted in to receive your messages.</p>
 </section>
 
-<section class="section" id="services">
- <div class="container">
-  <div class="section-head"><span class="kicker">What We Do</span><h2>Our <span class="gold">Services</span></h2><p>Complete digital solutions to help your business move forward.</p></div>
-  <div class="grid">
-   <article class="service"><div class="icon3d">⌕</div><h3>SEO Services</h3><p>Improve your website's search visibility and reach the right audience.</p></article>
-   <article class="service"><div class="icon3d">⌘</div><h3>Website Design</h3><p>Modern, responsive website experiences for your business.</p></article>
-   <article class="service"><div class="icon3d">◉</div><h3>Social Media</h3><p>Build your brand and connect with your community online.</p></article>
-   <article class="service"><div class="icon3d">✎</div><h3>Graphic Design</h3><p>Creative visuals that make your brand memorable.</p></article>
-   <article class="service"><div class="icon3d">↗</div><h3>Digital Ads</h3><p>Campaign planning and online promotion for your goals.</p></article>
-  </div>
- </div>
+<section class="card">
+ <h2>02 — MESSAGE COMPOSER</h2>
+ <label for="message">Type your SMS</label>
+ <textarea id="message" maxlength="1000" placeholder="Type your message here..."></textarea>
+ <div class="statusline"><span class="note" id="chars">0 characters</span><span class="pill">SMS message</span></div>
 </section>
 
-<section class="section" id="about">
- <div class="container about-wrap">
-  <div class="about-visual"><div class="about-logo">AKS</div></div>
-  <div class="about-content"><span class="kicker">Who We Are</span><h2>About <span class="gold">AKS</span></h2>
-   <p>AKS Digital Marketing shares creative digital services for businesses and individuals. Our goal is to help present your brand clearly and professionally online through thoughtful design and practical digital solutions.</p>
-   <div class="checks"><span><i>✦</i> Creative solutions</span><span><i>✦</i> Modern design</span><span><i>✦</i> Mobile-friendly layouts</span><span><i>✦</i> Clear communication</span></div>
-   <div class="hero-actions"><a class="btn" href="#contact">Work With Us ↗</a></div>
-  </div>
+<section class="card">
+ <h2>03 — SENDING SETTINGS</h2>
+ <div class="row3">
+  <div><label for="sim">Gateway SIM</label><select id="sim"><option value="sim1">SIM 1</option><option value="sim2">SIM 2</option></select></div>
+  <div><label for="limit">SMS limit for selected SIM</label><input id="limit" type="number" min="1" max="85" value="85"></div>
+  <div><label for="delay">Delay between SMS (seconds)</label><input id="delay" type="number" min="5" max="3600" value="30"></div>
  </div>
+ <p class="note">SIM selection and per-SIM limits are sent to your secure backend. The gateway must support the selected SIM. This page does not expose or store your TextBee API token.</p>
+ <label class="consent"><input id="consent" type="checkbox"><span>I confirm every number in this list has consented to receive this message, and I will respect opt-outs and applicable messaging rules.</span></label>
+ <div class="btns"><button id="startBtn">▶ Start All</button><button class="secondary" id="pauseBtn" disabled>Ⅱ Pause</button><button class="danger" id="stopBtn" disabled>■ Stop</button></div>
 </section>
 
-<section class="section" id="portfolio">
- <div class="container">
-  <div class="section-head"><span class="kicker">Selected Categories</span><h2>Our <span class="gold">Portfolio</span></h2><p>Explore the types of digital projects we can help bring to life.</p></div>
-  <div class="portfolio">
-   <article class="project"><div class="p-icon">🛍️</div><h3>E-Commerce</h3><p>Online store design</p></article>
-   <article class="project"><div class="p-icon">🏢</div><h3>Business Website</h3><p>Professional web presence</p></article>
-   <article class="project"><div class="p-icon">🍽️</div><h3>Restaurant</h3><p>Food business showcase</p></article>
-   <article class="project"><div class="p-icon">📊</div><h3>Marketing</h3><p>Digital campaign visuals</p></article>
-  </div>
+<section class="card">
+ <h2>04 — LIVE STATUS</h2>
+ <div class="stats">
+  <div class="stat"><b id="sTotal">0</b><span>Total</span></div>
+  <div class="stat"><b id="sSent">0</b><span>Sent</span></div>
+  <div class="stat"><b id="sFailed">0</b><span>Failed</span></div>
+  <div class="stat"><b id="sLeft">0</b><span>Remaining</span></div>
  </div>
+ <div class="statusbox"><div class="statusline"><strong id="state">Ready</strong><span class="pill" id="current">No active job</span></div><div id="log">Waiting to start.</div></div>
 </section>
 
-
-<section class="section" id="sms-online">
- <div class="container">
-  <div class="section-head"><span class="kicker">TextBee Gateway</span><h2>SMS <span class="gold">Online</span></h2><p>Send a message to your opted-in contacts through your connected TextBee Android gateway.</p></div>
-  <div class="sms-panel">
-   <p class="intro">Enter your TextBee API key, phone numbers and message. Numbers can be separated by commas, spaces or new lines.</p>
-   <form id="smsForm" autocomplete="off">
-    <div class="sms-form">
-     <div class="sms-field full"><label for="smsApiKey">TextBee API Key</label><input id="smsApiKey" type="password" placeholder="Paste your TextBee API key (txb_...)" required autocomplete="new-password"></div>
-     <div class="sms-field full"><label for="smsNumbers">Recipient phone numbers</label><textarea id="smsNumbers" placeholder="+923001234567&#10;+923121234567" required></textarea></div>
-     <div class="sms-field full"><label for="smsMessage">Message</label><textarea id="smsMessage" placeholder="Write your SMS message here..." required maxlength="1600"></textarea></div>
-    </div>
-    <div class="sms-actions"><button class="btn" id="sendSmsBtn" type="submit">Send SMS to All ↗</button><button class="btn outline" id="stopSmsBtn" type="button" disabled>Stop sending</button><span id="smsCount" class="sms-note">0 numbers detected</span></div>
-   </form>
-   <div id="smsStatus" class="sms-status" role="status" aria-live="polite">Ready. Your API key is used for this session only and is not saved by this page.</div>
-   <p class="sms-note">Use only for contacts who have agreed to receive your messages. TextBee API key is sensitive; do not share it. Sending is performed one number at a time through the gateway connected to your TextBee account.</p>
-  </div>
- </div>
+<section class="card">
+ <h2>05 — CONTACT AKS</h2>
+ <a class="button" href="https://wa.me/923333997576" target="_blank" rel="noopener">WhatsApp: 03333997576 ↗</a>
 </section>
+<div class="foot">© <span id="year"></span> AKS SMS Control. Send messages responsibly.</div>
+</div>
 
-<section class="section" id="contact">
- <div class="container">
-  <div class="contact-box">
-   <div><span class="kicker">Let's Work Together</span><h2>Have a project in <span class="gold">mind?</span></h2><p>Tell us what you want to build. Let's discuss the next step for your business.</p>
-    <div class="contact-details"><span>☎ 03333997576</span><span>✉ info@aks.com</span><span>⌖ Pakistan • International</span></div>
-   </div>
-   <a class="btn" href="https://wa.me/923333997576?text=Hello%20AKS%2C%20I%20want%20to%20discuss%20a%20project." target="_blank" rel="noopener">Chat on WhatsApp ↗</a>
-  </div>
- </div>
-</section>
-</main>
-
-<footer><div class="container footer-inner"><span>✦ <b>AKS</b> | Digital Marketing</span><span>© <span id="year"></span> AKS Digital Marketing. All rights reserved.</span><a href="#home">Back to top ↑</a></div></footer>
 <script>
-function closeMenu(){document.querySelector('nav').classList.remove('open')}
-document.getElementById('year').textContent=new Date().getFullYear();
-
-// TextBee SMS sender. The API key is held only in this page's memory.
-let stopSmsRequested = false;
-const smsNumbers = document.getElementById('smsNumbers');
-const smsCount = document.getElementById('smsCount');
-const smsStatus = document.getElementById('smsStatus');
-const sendSmsBtn = document.getElementById('sendSmsBtn');
-const stopSmsBtn = document.getElementById('stopSmsBtn');
-function getSmsRecipients(){
- return [...new Set(smsNumbers.value.split(/[\s,;]+/).map(n=>n.trim()).filter(Boolean))];
+/*
+  SECURITY: Keep the TextBee API token on your server only.
+  Configure these same-origin backend routes on your server:
+    POST /api/sms/send
+  Expected JSON body:
+    { phone, message, sim: "sim1"|"sim2", campaignId }
+  Expected JSON response:
+    { success: true } or { success: false, error: "..." }
+  Your backend must enforce authorization, consent, rate limits,
+  SIM availability and provider response validation.
+  Do not put the TextBee API token in this file.
+*/
+const $=id=>document.getElementById(id);
+let list=[],sent=0,failed=0,index=0,running=false,paused=false,jobId=0;
+let timer=null;
+function extractNumbers(text){
+ const found=text.match(/\+?\d[\d\s().-]{7,}\d/g)||[];
+ return [...new Set(found.map(v=>v.replace(/[^\d+]/g,"")).filter(v=>/^\+?\d{10,15}$/.test(v)))];
 }
-smsNumbers.addEventListener('input',()=>{smsCount.textContent=getSmsRecipients().length+' numbers detected'});
-stopSmsBtn.addEventListener('click',()=>{stopSmsRequested=true; smsStatus.textContent+='\nStop requested. The current request will finish, then sending will stop.';});
-document.getElementById('smsForm').addEventListener('submit',async(event)=>{
- event.preventDefault();
- const apiKey=document.getElementById('smsApiKey').value.trim();
- const recipients=getSmsRecipients();
- const message=document.getElementById('smsMessage').value.trim();
- if(!apiKey||!recipients.length||!message){smsStatus.textContent='Please enter the API key, at least one number, and a message.';return;}
- const invalid=recipients.filter(n=>!/^\+?[1-9]\d{7,14}$/.test(n));
- if(invalid.length){smsStatus.textContent='Invalid number format: '+invalid.join(', ')+'\nUse international format, e.g. +923001234567.';return;}
- if(!confirm('Send this message to '+recipients.length+' numbers? Only send to people who agreed to receive it.')) return;
- stopSmsRequested=false;sendSmsBtn.disabled=true;stopSmsBtn.disabled=false;
- let sent=0,failed=0;const errors=[];
- smsStatus.textContent='Starting... 0/'+recipients.length;
- try{
-  for(let i=0;i<recipients.length;i++){
-   if(stopSmsRequested) break;
-   const number=recipients[i];
-   try{
-    const response=await fetch('https://api.textbee.dev/api/v1/gateway/send-sms',{
-     method:'POST',headers:{'Content-Type':'application/json','x-api-key':apiKey},
-     body:JSON.stringify({recipients:[number],message})
-    });
-    const result=await response.json().catch(()=>({}));
-    if(!response.ok) throw new Error(result.message||result.error||('HTTP '+response.status));
-    sent++;
-   }catch(err){failed++;errors.push(number+': '+err.message);}
-   smsStatus.textContent='Progress: '+(i+1)+'/'+recipients.length+'\nSent: '+sent+' | Failed: '+failed+(stopSmsRequested?'\nStopping...':'');
-   if(i<recipients.length-1&&!stopSmsRequested) await new Promise(resolve=>setTimeout(resolve,900));
-  }
-  smsStatus.textContent=(stopSmsRequested?'Stopped. ':'Finished. ')+'Sent: '+sent+' | Failed: '+failed+' | Total: '+recipients.length+(errors.length?'\nErrors:\n'+errors.slice(0,12).join('\n'):'');
- }finally{sendSmsBtn.disabled=false;stopSmsBtn.disabled=true;}
+function refresh(){
+ $('total').value=list.length;$('sTotal').textContent=list.length;
+ $('sSent').textContent=sent;$('sFailed').textContent=failed;
+ $('sLeft').textContent=Math.max(0,list.length-sent-failed);
+}
+function log(s){$('log').textContent=new Date().toLocaleTimeString()+"  "+s+"\n"+$('log').textContent}
+function prepare(){list=extractNumbers($('numbers').value);refresh();$('state').textContent=list.length+" valid unique numbers";return list.length}
+$('numbers').addEventListener('input',prepare);
+$('countBtn').onclick=()=>{prepare();log("Number list validated.")};
+$('file').addEventListener('change',async e=>{
+ const f=e.target.files[0];if(!f)return;
+ $('numbers').value+=($('numbers').value.trim()?"\n":"")+await f.text();
+ prepare();log("Imported "+f.name);
 });
-
+$('message').addEventListener('input',()=>$('chars').textContent=$('message').value.length+" characters");
+$('clearBtn').onclick=()=>{
+ if(running){alert("Stop the sending job before clearing the list.");return}
+ $('numbers').value="";$('message').value="";$('file').value="";
+ list=[];sent=0;failed=0;index=0;refresh();$('state').textContent="Cleared";$('log').textContent="List cleared.";
+};
+function setRunning(v){running=v;$('startBtn').disabled=v;$('pauseBtn').disabled=!v;$('stopBtn').disabled=!v}
+function wait(ms){return new Promise(resolve=>timer=setTimeout(resolve,ms))}
+async function sendLoop(id){
+ while(running&&id===jobId&&index<list.length){
+  if(paused){await wait(500);continue}
+  const phone=list[index],sim=$('sim').value,message=$('message').value.trim();
+  $('current').textContent=(index+1)+" / "+list.length+" • "+sim.toUpperCase();
+  try{
+   const r=await fetch("/api/sms/send",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({phone,message,sim,campaignId:"aks-"+id})});
+   let data={};try{data=await r.json()}catch(_){}
+   if(!r.ok||data.success===false)throw new Error(data.error||("Backend error "+r.status));
+   sent++;log("SENT  "+phone+" via "+sim.toUpperCase());
+  }catch(err){
+   failed++;log("FAILED "+phone+" — "+err.message);
+   if(err instanceof TypeError){log("Backend unavailable. Sending stopped; configure /api/sms/send on a secure server.");running=false;break}
+  }
+  index++;refresh();
+  if(index<list.length&&running)await wait(Math.max(5,Math.min(3600,Number($('delay').value)||30))*1000);
+ }
+ if(id===jobId){setRunning(false);$('state').textContent=running?"Completed":"Stopped / backend unavailable";$('current').textContent="Job finished";log("Job ended. Sent: "+sent+", failed: "+failed);}
+}
+$('startBtn').onclick=()=>{
+ prepare();
+ const msg=$('message').value.trim();
+ if(!list.length)return alert("Add at least one valid number.");
+ if(!msg)return alert("Type your SMS first.");
+ if(!$('consent').checked)return alert("Confirm recipient consent before sending.");
+ if(running)return;
+ if(index>=list.length){sent=0;failed=0;index=0;refresh()}
+ jobId++;paused=false;setRunning(true);$('state').textContent="Sending";log("Started campaign using "+$('sim').value.toUpperCase());sendLoop(jobId);
+};
+$('pauseBtn').onclick=()=>{paused=!paused;$('pauseBtn').textContent=paused?"▶ Resume":"Ⅱ Pause";$('state').textContent=paused?"Paused":"Sending";log(paused?"Paused":"Resumed")};
+$('stopBtn').onclick=()=>{running=false;paused=false;jobId++;setRunning(false);$('state').textContent="Stopped";$('current').textContent="Stopped by user";log("Stopped by user.")};
+$('year').textContent=new Date().getFullYear();prepare();
 </script>
 </body>
 </html>
