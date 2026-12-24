@@ -3,104 +3,117 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AKS Digital Marketing</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AKS Digital Marketing | Official Website</title>
+<meta name="description" content="AKS Digital Marketing - Digital services, web development and business growth.">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Arial;background:#05051c;color:white}
-.top{background:#090d30;padding:12px;text-align:center;color:#00eaff}
-nav{background:#08091c;padding:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
-.logo{font-size:48px;font-weight:900;color:white;text-shadow:3px 3px blue,0 0 20px cyan}
-nav a{color:white;text-decoration:none;margin:8px}
-.hero{text-align:center;padding:65px 15px;background:radial-gradient(circle,#183baf,#05051c 75%)}
-.hero h1{font-size:110px;color:#ffc400;text-shadow:4px 5px #963900,0 0 30px gold}
-.hero h2{font-size:30px}
-.hero h3{font-size:30px}
-.hero p{font-size:19px;margin:20px}
-.btn{display:inline-block;padding:15px 30px;background:linear-gradient(90deg,#ffdb00,#ff7500);border-radius:40px;color:#111;text-decoration:none;font-weight:bold}
-section{padding:45px 4%;text-align:center}
-.heading{color:#ffca00;font-size:32px;margin-bottom:30px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:15px}
-.card{padding:25px 10px;background:linear-gradient(145deg,#182c80,#11112b);border:2px solid #00cfff;border-radius:18px;box-shadow:0 0 15px #003cff}
-.card .emoji{font-size:42px}
-.card h3{margin:12px 0}
-.card p{font-size:13px;color:#ddd}
-.card:hover{transform:translateY(-7px)}
-.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px;padding:30px;background:#101035;text-align:center}
-.features h3{color:#ffca00}
-.about{background:linear-gradient(120deg,#111044,#152568)}
-.about p{max-width:850px;margin:auto;line-height:1.9;color:#ddd}
-.contact p{margin:15px}
-.social{font-size:30px;margin:20px}
-.social a{text-decoration:none;margin:10px}
-footer{padding:25px;text-align:center;background:#08091c;border-top:2px solid blue;line-height:2}
-.whatsapp{position:fixed;bottom:15px;right:12px;background:#00c853;color:white;padding:15px 20px;border-radius:35px;text-decoration:none;font-weight:bold}
-@media(max-width:600px){nav{justify-content:center}.logo{font-size:38px}}
+html{scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;background:#05091c;color:white}
+header{background:#080f2b;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;position:sticky;top:0;z-index:10;border-bottom:1px solid #263b70}
+.logo{font-size:30px;font-weight:900;color:#ffc400;text-shadow:0 0 15px #ff9800}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-weight:bold}
+nav a:hover{color:#ffc400}
+.hero{text-align:center;padding:65px 18px 55px;background:radial-gradient(circle at center,#173b94,#07102e 65%,#05091c)}
+.hero h3{font-size:24px;margin-bottom:12px}
+.hero h1{font-size:clamp(75px,17vw,140px);color:#ffc400;text-shadow:5px 8px 0 #9b4b00,0 0 35px #ffb900;margin:5px}
+.owner{width:220px;height:220px;border-radius:50%;object-fit:cover;border:6px solid #ffc400;box-shadow:0 0 30px #00d9ff;margin:25px auto;display:block}
+.hero h2{font-size:clamp(27px,5vw,43px);margin:20px auto;max-width:800px}
+.hero p{font-size:19px;color:#dce5ff;line-height:1.7;margin:15px}
+.btn{display:inline-block;background:linear-gradient(90deg,#ffd000,#ff7900);color:#111;padding:17px 28px;border-radius:40px;text-decoration:none;font-weight:bold;margin:15px 5px}
+section{padding:55px 6%;text-align:center}
+.heading{font-size:34px;color:#ffc400;margin-bottom:30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:linear-gradient(145deg,#172b58,#0c1430);padding:25px 18px;border:1px solid #31518d;border-radius:18px;box-shadow:0 8px 25px #0005;transition:.3s}
+.card:hover{transform:translateY(-7px);border-color:#ffc400}
+.card .emoji{font-size:43px}
+.card h3{margin:14px 0;color:#ffc400}
+.card p{color:#d3dcf5;line-height:1.6}
+.about{background:#0a1430}
+.about p{max-width:800px;margin:auto;line-height:1.9;color:#dce5ff;font-size:18px}
+.features{background:#101d40}
+.contact{background:#08122c}
+.contact p{margin:12px;line-height:1.7}
+footer{background:#030713;padding:25px;text-align:center;color:#aaa;line-height:1.8}
+.whatsapp{position:fixed;bottom:20px;right:18px;background:#00c853;color:white;padding:15px 20px;border-radius:35px;text-decoration:none;font-weight:bold;box-shadow:0 0 15px #00c853;z-index:20}
+@media(max-width:600px){
+header{justify-content:center}
+nav{justify-content:center;gap:12px}
+.hero{padding-top:45px}
+.owner{width:190px;height:190px}
+section{padding:42px 5%}
+}
 </style>
 </head>
 <body>
-<div class="top">🌍 INTERNATIONAL DIGITAL MARKETING | WHATSAPP 03333335166 | 24/7 ONLINE</div>
+
+<header>
+<div class="logo">✦ AKS ✦</div>
 <nav>
-<div class="logo">✦ AKS</div>
-<div>
 <a href="#home">Home</a>
 <a href="#about">About</a>
 <a href="#services">Services</a>
 <a href="#contact">Contact</a>
-</div>
 </nav>
-<div class="hero" id="home">
-<h2>WELCOME TO</h2>
-<h1>AKS</h1>
-  
-<img src="aks-owner.png" alt="AKS Owner" style="width:220px;height:220px;object-fit:cover;border-radius:50%;border:5px solid gold;box-shadow:0 0 25px cyan;margin:20px auto;display:block;">
+</header>
 
-<h3>Your All-in-One Digital Platform</h3>
+<div class="hero" id="home">
+<h3>WELCOME TO</h3>
+<h1>AKS</h1>
+
+<img class="owner" src="aks-owner.png" alt="AKS Owner">
+
+<h2>Your All-in-One Digital Platform</h2>
 <p>Digital Services • Marketing • Business Growth</p>
 <a class="btn" href="#services">EXPLORE SERVICES ➜</a>
 <p>Grow Your Business • Get More Customers • Stay Connected</p>
 </div>
+
 <section id="services">
 <h2 class="heading">OUR PREMIUM SERVICES</h2>
 <div class="grid">
-<div class="card"><div class="emoji">🌐</div><h3>Web Development</h3><p>Modern Websites</p></div>
-<div class="card"><div class="emoji">📱</div><h3>Mobile Apps</h3><p>Android Applications</p></div>
-<div class="card"><div class="emoji">📢</div><h3>Digital Marketing</h3><p>Grow Your Business</p></div>
-<div class="card"><div class="emoji">🎬</div><h3>Media Services</h3><p>Video & Picture Ads</p></div>
-<div class="card"><div class="emoji">🎵</div><h3>TikTok Promotion</h3><p>Social Media Marketing</p></div>
-<div class="card"><div class="emoji">📘</div><h3>Facebook Marketing</h3><p>Business Promotion</p></div>
-<div class="card"><div class="emoji">▶️</div><h3>YouTube Promotion</h3><p>Video Promotion</p></div>
-<div class="card"><div class="emoji">💬</div><h3>WhatsApp Marketing</h3><p>Business Publicity</p></div>
+<div class="card"><div class="emoji">💻</div><h3>Web Development</h3><p>Professional and modern websites for your business.</p></div>
+<div class="card"><div class="emoji">📱</div><h3>Mobile Apps</h3><p>Android applications and mobile solutions.</p></div>
+<div class="card"><div class="emoji">📈</div><h3>Digital Marketing</h3><p>Grow your business and reach more customers.</p></div>
+<div class="card"><div class="emoji">🎨</div><h3>Graphic Design</h3><p>Creative logos, banners and brand designs.</p></div>
+<div class="card"><div class="emoji">🎬</div><h3>Video Editing</h3><p>Professional video editing and content creation.</p></div>
+<div class="card"><div class="emoji">📣</div><h3>Social Media Marketing</h3><p>Facebook, Instagram and TikTok promotion.</p></div>
+<div class="card"><div class="emoji">▶️</div><h3>YouTube Promotion</h3><p>Channel branding and audience growth services.</p></div>
+<div class="card"><div class="emoji">💬</div><h3>WhatsApp Marketing</h3><p>Business communication and customer support.</p></div>
 </div>
 </section>
-<div class="features">
-<div><h3>🛡️ 100% Secure</h3><p>Your Data Safe</p></div>
-<div><h3>⚡ Fast Service</h3><p>Quick Support</p></div>
-<div><h3>🎧 24/7 Support</h3><p>Always Available</p></div>
-<div><h3>🌍 International</h3><p>Global Services</p></div>
+
+<section class="features">
+<h2 class="heading">WHY CHOOSE AKS?</h2>
+<div class="grid">
+<div class="card"><div class="emoji">🔒</div><h3>100% Secure</h3><p>Your data and privacy matter.</p></div>
+<div class="card"><div class="emoji">⚡</div><h3>Fast Service</h3><p>Quick and reliable support.</p></div>
+<div class="card"><div class="emoji">🤝</div><h3>Customer Support</h3><p>We are here to help your business.</p></div>
+<div class="card"><div class="emoji">🌍</div><h3>Global Services</h3><p>Digital solutions for everyone.</p></div>
 </div>
+</section>
+
 <section class="about" id="about">
 <h2 class="heading">ABOUT AKS</h2>
-<p>Welcome to AKS Digital Marketing. We provide digital marketing, social media promotion, website development, video advertising and business promotion services. Our mission is to help businesses grow online.</p>
+<p>Welcome to AKS Digital Marketing. We provide modern digital solutions to help businesses build their online presence, connect with customers and grow. Our mission is to deliver creative, reliable and professional digital services.</p>
 </section>
-<section id="contact">
-<h2 class="heading">CONTACT AKS</h2>
-<p>📲 WhatsApp: 03333335166</p>
-<p>🌍 International Digital Marketing</p>
-<p>🟢 Available Online 24/7</p>
-<a class="btn" href="https://wa.me/923333335166">CHAT ON WHATSAPP</a>
-<div class="social">
-<a href="https://facebook.com/">🔵</a>
-<a href="https://youtube.com/">🔴</a>
-<a href="https://tiktok.com/">⚫</a>
-<a href="https://whatsapp.com/">🟢</a>
-</div>
+
+<section id="contact" class="contact">
+<h2 class="heading">CONTACT US</h2>
+<p>Have a project in mind? Contact AKS Digital Marketing today!</p>
+<a class="btn" href="https://wa.me/03333335166?text=Hello%20AKS%20Digital%20Marketing%2C%20I%20need%20your%20services.">ORDER ON WHATSAPP</a>
+<p>WhatsApp: 03333335166</p>
+<p>Available for digital services and business inquiries.</p>
 </section>
+
 <footer>
-<h2 style="color:#ffca00">AKS DIGITAL MARKETING</h2>
-<p>© 2026 AKS. All Rights Reserved.</p>
+<h3 style="color:#ffc400">✦ AKS DIGITAL MARKETING ✦</h3>
 <p>Digital Services • Marketing • Business Growth</p>
+<p>© 2026 AKS Digital Marketing. All Rights Reserved.</p>
 </footer>
-<a class="whatsapp" href="https://wa.me/923333335166">🟢 WhatsApp</a>
+
+<a class="whatsapp" href="https://wa.me/03333335166">WhatsApp ✆</a>
+
 </body>
 </html>
