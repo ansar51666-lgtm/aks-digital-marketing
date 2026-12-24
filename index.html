@@ -5,132 +5,405 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AKS Digital Marketing</title>
-<meta name="description" content="AKS Digital Marketing - Web Development, Digital Marketing and Business Growth.">
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:Arial,sans-serif;background:#05091c;color:white}
-header{background:#080f2b;padding:18px 5%;text-align:center;border-bottom:1px solid #253e79}
-.logo{font-size:42px;font-weight:900;color:#ffd000;text-shadow:0 0 15px cyan,3px 4px #1744ff}
-nav{display:flex;justify-content:center;flex-wrap:wrap;gap:23px;margin-top:15px}
-nav a{color:white;text-decoration:none;font-size:18px}
-nav a:hover{color:#ffd000}
-.top{background:#10104a;color:#00eaff;text-align:center;padding:12px;font-size:17px}
-.hero{text-align:center;padding:65px 15px;background:radial-gradient(circle,#193e9c,#05091c 75%)}
-.hero h3{font-size:30px}
-.hero h1{font-size:clamp(85px,18vw,145px);color:#ffc400;text-shadow:6px 8px 0 #a34a00,0 0 35px #ffb900;margin:10px}
-.owner{display:block;width:230px;height:230px;object-fit:cover;border-radius:50%;border:6px solid #ffd000;margin:30px auto;box-shadow:0 0 30px #00dfff}
-.hero h2{font-size:clamp(27px,5vw,43px);margin:20px auto}
-.hero p{font-size:19px;line-height:1.8;color:#dce8ff}
-.btn{display:inline-block;background:linear-gradient(90deg,#ffd000,#ff7900);color:#111;padding:17px 28px;border-radius:40px;text-decoration:none;font-weight:bold;margin:20px 5px}
-section{padding:55px 6%;text-align:center}
-.heading{font-size:34px;color:#ffd000;margin-bottom:30px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px}
-.card{background:linear-gradient(145deg,#172e61,#0b1430);border:1px solid #34528b;border-radius:18px;padding:25px 15px;box-shadow:0 8px 25px #0005;transition:.3s}
-.card:hover{transform:translateY(-7px);border-color:#ffd000}
-.emoji{font-size:45px}
-.card h3{color:#ffd000;margin:15px 0}
-.card p{color:#dce5ff;line-height:1.6}
-.about{background:#0b1635}
-.about p{max-width:800px;margin:auto;font-size:18px;line-height:1.9;color:#dce5ff}
-.pricing{background:#101c3c}
-.price{font-size:28px;color:#00eaff;font-weight:bold;margin:15px}
-.contact{background:#08122c}
-.contact p{line-height:1.8;margin:12px}
-input,textarea{width:100%;max-width:500px;padding:15px;margin:8px;border-radius:10px;border:1px solid #456;background:#101c3c;color:white;font-size:16px}
-textarea{height:110px}
-form{margin:20px auto;max-width:520px}
-footer{background:#030713;text-align:center;padding:30px;color:#aaa;line-height:2}
-.whatsapp{position:fixed;bottom:20px;right:15px;background:#00c853;color:white;padding:15px 20px;border-radius:40px;text-decoration:none;font-weight:bold;z-index:20;box-shadow:0 0 18px #00c853}
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+font-family:Arial,sans-serif;
+background:#030719;
+color:white;
+overflow-x:hidden;
+}
+
+.top{
+background:#080d30;
+color:#00eeff;
+text-align:center;
+padding:12px;
+font-size:16px;
+}
+
+nav{
+background:#080d25;
+padding:22px 12px;
+text-align:center;
+position:sticky;
+top:0;
+z-index:10;
+}
+
+.logo{
+font-size:42px;
+font-weight:900;
+color:white;
+text-shadow:0 0 15px cyan,0 0 30px blue;
+margin-bottom:15px;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin:10px;
+font-size:17px;
+}
+
+nav a:hover{
+color:#ffd000;
+}
+
+.hero{
+min-height:650px;
+padding:65px 15px;
+text-align:center;
+background:radial-gradient(circle,#173da0,#05091e 70%);
+}
+
+.hero h2{
+font-size:30px;
+margin-bottom:15px;
+}
+
+.hero h1{
+font-size:85px;
+font-weight:1000;
+color:#ffcf00;
+text-shadow:5px 7px 0 #a94a00,0 0 35px #ffb000;
+margin-bottom:35px;
+}
+
+.logo-stage{
+width:260px;
+height:260px;
+margin:25px auto 55px;
+perspective:1000px;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.logo-3d{
+width:220px;
+height:220px;
+display:flex;
+align-items:center;
+justify-content:center;
+border-radius:35px;
+background:linear-gradient(135deg,#ffdf00,#ff7800,#092cff);
+border:3px solid #fff000;
+box-shadow:
+0 0 20px #00eeff,
+0 0 50px #004cff,
+inset 0 0 25px #ffffff;
+animation:rotateLogo 7s linear infinite,glow 2s ease-in-out infinite alternate;
+transform-style:preserve-3d;
+}
+
+.logo-3d span{
+font-size:75px;
+font-weight:1000;
+color:white;
+letter-spacing:-7px;
+text-shadow:
+2px 2px 0 #aaa,
+4px 4px 0 #777,
+6px 6px 0 #444,
+8px 8px 0 #222,
+0 0 25px #ffffff;
+transform:translateZ(35px);
+}
+
+@keyframes rotateLogo{
+0%{transform:rotateY(0deg) rotateX(12deg);}
+50%{transform:rotateY(180deg) rotateX(-12deg);}
+100%{transform:rotateY(360deg) rotateX(12deg);}
+}
+
+@keyframes glow{
+from{box-shadow:0 0 20px cyan,0 0 40px blue;}
+to{box-shadow:0 0 40px yellow,0 0 70px #ff7800;}
+}
+
+.hero h3{
+font-size:35px;
+margin:25px 0;
+}
+
+.hero p{
+font-size:19px;
+line-height:1.7;
+margin:15px;
+}
+
+.btn{
+display:inline-block;
+background:linear-gradient(90deg,#ffdf00,#ff7600);
+color:black;
+padding:18px 35px;
+border-radius:40px;
+font-weight:bold;
+text-decoration:none;
+margin-top:20px;
+}
+
+section{
+padding:50px 5%;
+text-align:center;
+}
+
+.heading{
+color:#ffcf00;
+font-size:32px;
+margin-bottom:30px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+gap:15px;
+}
+
+.card{
+padding:25px 12px;
+background:linear-gradient(145deg,#182c60,#111827);
+border:1px solid #087cff;
+border-radius:18px;
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+box-shadow:0 0 25px #008cff;
+}
+
+.card .emoji{
+font-size:40px;
+}
+
+.card h3{
+margin:12px 0;
+}
+
+.card p{
+color:#ddd;
+font-size:14px;
+}
+
+.features{
+background:#080d25;
+}
+
+.feature{
+padding:15px;
+font-size:19px;
+}
+
+.about{
+background:linear-gradient(120deg,#101944,#152568);
+}
+
+.about p{
+max-width:750px;
+margin:auto;
+font-size:18px;
+line-height:1.9;
+}
+
+.contact{
+background:#080d25;
+}
+
+.contact p{
+margin:15px;
+font-size:18px;
+}
+
+footer{
+padding:25px;
+text-align:center;
+background:#030719;
+border-top:2px solid #087cff;
+}
+
+.whatsapp{
+position:fixed;
+bottom:18px;
+right:15px;
+background:#00c853;
+color:white;
+padding:17px 23px;
+border-radius:40px;
+font-size:18px;
+font-weight:bold;
+text-decoration:none;
+box-shadow:0 0 20px #00ff77;
+z-index:100;
+}
+
+@media(max-width:600px){
+.hero h1{font-size:70px;}
+.hero h3{font-size:29px;}
+.logo-stage{width:230px;height:230px;}
+.logo-3d{width:190px;height:190px;}
+.logo-3d span{font-size:65px;}
+nav a{font-size:15px;margin:7px;}
+}
 </style>
 </head>
 
 <body>
 
-<div class="top">🌐 INTERNATIONAL DIGITAL MARKETING | WHATSAPP 03333335166</div>
+<div class="top">
+🌐 INTERNATIONAL DIGITAL MARKETING | WHATSAPP 03333335166 | 24/7 ONLINE
+</div>
 
-<header>
-<div class="logo">✦ AKS ✦</div>
 <nav>
+<div class="logo">✦ AKS</div>
 <a href="#home">Home</a>
 <a href="#about">About</a>
 <a href="#services">Services</a>
-<a href="#pricing">Pricing</a>
 <a href="#contact">Contact</a>
 </nav>
-</header>
 
 <div class="hero" id="home">
-<h3>WELCOME TO</h3>
+
+<h2>WELCOME TO</h2>
+
 <h1>AKS</h1>
 
-<img class="owner" src="aks-owner.png" alt="AKS Owner">
+<div class="logo-stage">
+<div class="logo-3d">
+<span>AKS</span>
+</div>
+</div>
 
-<h2>Your All-in-One Digital Platform</h2>
-<p>Digital Services • Marketing • Business Growth</p>
-<a class="btn" href="#services">EXPLORE SERVICES ➜</a>
-<p>Grow Your Business • Get More Customers • Stay Connected</p>
+<h3>Your All-in-One Digital Platform</h3>
+
+<p>
+Digital Services • Marketing •
+Business Growth
+</p>
+
+<a href="#services" class="btn">
+EXPLORE SERVICES ➜
+</a>
+
+<p>Grow Your Business • Get More Customers</p>
+
 </div>
 
 <section id="services">
+
 <h2 class="heading">OUR PREMIUM SERVICES</h2>
+
 <div class="grid">
-<div class="card"><div class="emoji">💻</div><h3>Web Development</h3><p>Professional business websites.</p></div>
-<div class="card"><div class="emoji">📱</div><h3>Mobile Apps</h3><p>Modern Android app solutions.</p></div>
-<div class="card"><div class="emoji">📈</div><h3>Digital Marketing</h3><p>Grow your business online.</p></div>
-<div class="card"><div class="emoji">🎨</div><h3>Graphic Design</h3><p>Creative logos and banners.</p></div>
-<div class="card"><div class="emoji">🎬</div><h3>Video Editing</h3><p>Professional video content.</p></div>
-<div class="card"><div class="emoji">📣</div><h3>Social Media Marketing</h3><p>Facebook, Instagram and TikTok.</p></div>
-<div class="card"><div class="emoji">▶️</div><h3>YouTube Promotion</h3><p>Channel branding and growth.</p></div>
-<div class="card"><div class="emoji">💬</div><h3>WhatsApp Marketing</h3><p>Business communication solutions.</p></div>
+
+<div class="card">
+<div class="emoji">🌐</div>
+<h3>Web Development</h3>
+<p>Modern Professional Websites</p>
+</div>
+
+<div class="card">
+<div class="emoji">📱</div>
+<h3>Mobile Apps</h3>
+<p>Android Applications</p>
+</div>
+
+<div class="card">
+<div class="emoji">📈</div>
+<h3>Digital Marketing</h3>
+<p>Grow Your Business</p>
+</div>
+
+<div class="card">
+<div class="emoji">🎬</div>
+<h3>Media Services</h3>
+<p>Video & Picture Editing</p>
+</div>
+
+<div class="card">
+<div class="emoji">🎵</div>
+<h3>TikTok Promotion</h3>
+<p>Social Media Marketing</p>
+</div>
+
+<div class="card">
+<div class="emoji">📘</div>
+<h3>Facebook Marketing</h3>
+<p>Business Promotion</p>
+</div>
+
+<div class="card">
+<div class="emoji">▶️</div>
+<h3>YouTube Promotion</h3>
+<p>Video Promotion</p>
+</div>
+
+<div class="card">
+<div class="emoji">📢</div>
+<h3>WhatsApp Marketing</h3>
+<p>Business Publicity</p>
+</div>
+
 </div>
 </section>
 
-<section class="pricing" id="pricing">
-<h2 class="heading">OUR PRICING</h2>
-<div class="grid">
-<div class="card"><h3>Basic Package</h3><div class="price">Custom</div><p>For individuals and startups.</p><a class="btn" href="#contact">Get Started</a></div>
-<div class="card"><h3>Business Package</h3><div class="price">Custom</div><p>For growing businesses.</p><a class="btn" href="#contact">Get Started</a></div>
-<div class="card"><h3>Premium Package</h3><div class="price">Custom</div><p>Complete digital solutions.</p><a class="btn" href="#contact">Get Started</a></div>
-</div>
+<section class="features">
+
+<h2 class="heading">WHY CHOOSE AKS?</h2>
+
+<div class="feature">🛡️ 100% Secure & Safe</div>
+<div class="feature">⚡ Fast Service & Quick Support</div>
+<div class="feature">💎 Professional Quality</div>
+<div class="feature">📞 24/7 Customer Support</div>
+
 </section>
 
 <section class="about" id="about">
+
 <h2 class="heading">ABOUT AKS</h2>
-<p>Welcome to AKS Digital Marketing. We provide modern digital solutions to help businesses build their online presence, connect with customers and grow. Our mission is to deliver creative, reliable and professional digital services.</p>
+
+<p>
+Welcome to AKS Digital Marketing.
+We provide professional digital services,
+website development, social media marketing
+and business growth solutions.
+Our mission is to help businesses grow
+online with modern technology.
+</p>
+
 </section>
 
-<section id="contact" class="contact">
-<h2 class="heading">CONTACT & ORDER</h2>
-<p>Ready to grow your business? Send us your project details.</p>
-<form onsubmit="sendOrder(event)">
-<input id="name" placeholder="Your Name" required>
-<input id="service" placeholder="Service You Need" required>
-<textarea id="message" placeholder="Write Your Message"></textarea>
-<button class="btn" type="submit" style="border:0;cursor:pointer">SEND ORDER ON WHATSAPP ➜</button>
-</form>
-<p>WhatsApp: 03333335166</p>
+<section class="contact" id="contact">
+
+<h2 class="heading">CONTACT US</h2>
+
+<p>📱 WhatsApp: 03333335166</p>
+<p>🌐 AKS Digital Marketing</p>
+<p>🕒 Available 24/7</p>
+
+<a class="btn"
+href="https://wa.me/923333335166">
+CHAT ON WHATSAPP
+</a>
+
 </section>
 
 <footer>
-<h2 style="color:#ffd000">✦ AKS DIGITAL MARKETING ✦</h2>
-<p>Digital Services • Marketing • Business Growth</p>
-<p>© 2026 AKS Digital Marketing. All Rights Reserved.</p>
+<p>© 2026 AKS Digital Marketing</p>
+<p>All Rights Reserved.</p>
 </footer>
 
-<a class="whatsapp" href="https://wa.me/923333335166">🟢 WhatsApp</a>
-
-<script>
-function sendOrder(e){
-e.preventDefault();
-let n=document.getElementById('name').value;
-let s=document.getElementById('service').value;
-let m=document.getElementById('message').value;
-let text="Hello AKS Digital Marketing!%0AName: "+encodeURIComponent(n)+"%0AService: "+encodeURIComponent(s)+"%0AMessage: "+encodeURIComponent(m);
-window.open("https://wa.me/923333335166?text="+text,"_blank");
-}
-</script>
+<a class="whatsapp"
+href="https://wa.me/923333335166">
+🟢 WhatsApp
+</a>
 
 </body>
 </html>
