@@ -1,213 +1,95 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#050b20">
-  <meta name="description" content="AKS Digital Marketing — creative digital solutions to help your business grow online.">
-  <title>AKS | Digital Marketing</title>
-  <style>
-    :root {
-      --bg:#05091b; --panel:#0b1635; --blue:#08baff; --blue2:#176bff;
-      --gold:#ffbf18; --white:#f7fbff; --muted:#b8c8e4; --green:#08d66b;
-    }
-    *{box-sizing:border-box;margin:0;padding:0}
-    html{scroll-behavior:smooth}
-    body{
-      font-family:Arial,Helvetica,sans-serif;color:var(--white);background:
-      radial-gradient(ellipse at 50% 15%,rgba(12,76,180,.28),transparent 42%),
-      radial-gradient(ellipse at 10% 75%,rgba(0,174,255,.12),transparent 35%),var(--bg);
-      overflow-x:hidden;line-height:1.6
-    }
-    a{color:inherit;text-decoration:none}
-    .topline{padding:9px 16px;text-align:center;background:#07132c;color:#27e4ff;
-      font-size:.88rem;letter-spacing:.5px;border-bottom:1px solid #123d78}
-    header{position:sticky;top:0;z-index:20;background:rgba(4,9,27,.92);
-      backdrop-filter:blur(14px);border-bottom:1px solid rgba(16,174,255,.3)}
-    .nav{max-width:1180px;margin:auto;padding:13px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-    .brand{display:flex;align-items:center;gap:12px;font-weight:900;font-size:2rem;letter-spacing:1px}
-    .brand-mark{width:42px;height:42px;display:grid;place-items:center;color:white;font-size:2rem;
-      text-shadow:0 0 12px var(--blue),0 0 25px var(--blue);transform:rotate(45deg)}
-    .brand span:last-child{background:linear-gradient(180deg,#fff,#8ccaff 55%,#176bff);
-      -webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 20px #087cff66}
-    .navlinks{display:flex;gap:9px;align-items:center}
-    .navlinks a{padding:9px 15px;border:1px solid #14559b;border-radius:24px;font-weight:700;
-      font-size:.92rem;transition:.25s;background:#091633}
-    .navlinks a:hover,.navlinks a.active{color:#071022;background:var(--gold);border-color:#ffe26a;
-      box-shadow:0 0 18px #ffbf18aa;transform:translateY(-2px)}
-    .menu-btn{display:none;background:#0c2450;color:white;border:1px solid var(--blue);border-radius:9px;padding:8px 12px;font-size:1.3rem}
-    .wrap{max-width:1180px;margin:auto;padding:0 22px}
-    .hero{min-height:620px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:35px;padding-top:55px;padding-bottom:65px}
-    .eyebrow{color:#35dcff;font-weight:800;letter-spacing:2px;text-transform:uppercase;font-size:.85rem}
-    h1{font-size:clamp(3.2rem,8vw,6.6rem);line-height:.98;margin:15px 0 20px;font-weight:1000;letter-spacing:-3px;
-      color:#fff;text-shadow:0 4px 0 #16458a,0 9px 0 #09265a,0 0 28px #168dff}
-    h1 span{display:block;color:var(--gold);text-shadow:0 3px 0 #a84c00,0 8px 0 #542b08,0 0 30px #ffb30088}
-    .hero p{max-width:570px;color:var(--muted);font-size:1.12rem;margin-bottom:26px}
-    .actions{display:flex;flex-wrap:wrap;gap:13px}
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 23px;border-radius:30px;
-      font-weight:900;border:1px solid #ffe27a;background:linear-gradient(135deg,#fff05b,#ff9d00 65%,#e76b00);
-      color:#11162a;box-shadow:0 0 18px #ffb00088,0 5px 0 #8d4300;transition:.2s}
-    .btn:hover{transform:translateY(-4px);box-shadow:0 0 28px #ffc400,0 7px 0 #8d4300}
-    .btn.secondary{background:linear-gradient(135deg,#123b78,#07152f);color:white;border-color:#16caff;box-shadow:0 0 17px #008cff66,0 5px 0 #03102b}
-    .hero-art{min-height:420px;display:grid;place-items:center;position:relative;perspective:900px}
-    .orbit{position:absolute;width:min(390px,85vw);aspect-ratio:1;border:2px solid #078dff88;border-radius:50%;
-      box-shadow:0 0 25px #008cff66,inset 0 0 25px #008cff44;transform:rotateX(68deg) rotateZ(-18deg);animation:spin 16s linear infinite}
-    .orbit:before,.orbit:after{content:"";position:absolute;inset:18px;border:1px solid #22d9ff88;border-radius:50%}
-    .orbit:after{inset:42px;border-color:#ffbf1888}
-    @keyframes spin{to{transform:rotateX(68deg) rotateZ(342deg)}}
-    .logo-stage{position:relative;z-index:1;width:min(330px,75vw);height:260px;display:grid;place-items:center;
-      border:2px solid #36dfff;border-radius:35px;background:linear-gradient(145deg,#163e83dd,#06132feF 60%,#0b2d62);
-      box-shadow:0 0 18px #00aaff,0 0 55px #006dff88,inset 0 0 35px #36bfff44;
-      transform:rotateY(-13deg) rotateX(8deg);animation:float 4s ease-in-out infinite}
-    @keyframes float{50%{transform:translateY(-13px) rotateY(-8deg) rotateX(5deg)}}
-    .logo-stage strong{font-size:5rem;letter-spacing:4px;color:white;text-shadow:0 4px 0 #657da5,0 9px 0 #182b4d,0 0 24px #36dfff}
-    .logo-stage small{position:absolute;bottom:35px;color:var(--gold);font-size:1.1rem;font-weight:900;letter-spacing:2px;text-shadow:0 0 14px #ffb000}
-    .globe{position:absolute;top:2%;right:0;font-size:4rem;filter:drop-shadow(0 0 16px #13aaff);opacity:.8}
-    .social-orbs{position:absolute;bottom:2%;left:2%;display:flex;gap:10px}
-    .social-orbs span{width:47px;height:47px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,#168dff,#071a45);
-      border:1px solid #49caff;box-shadow:0 0 15px #008dff;font-weight:900}
-    section{padding:75px 0;scroll-margin-top:90px}
-    .section-title{text-align:center;margin-bottom:38px}
-    .section-title h2{font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;text-shadow:0 0 20px #138dff99}
-    .section-title h2 span{color:var(--gold)}
-    .section-title p{color:var(--muted);margin-top:9px}
-    .cards{display:grid;grid-template-columns:repeat(5,1fr);gap:17px}
-    .card{padding:25px 17px;text-align:center;min-height:190px;border-radius:20px;
-      background:linear-gradient(145deg,#123a78,#08142f 65%);border:1px solid #12bfff;
-      box-shadow:0 0 16px #007dff66,inset 0 0 20px #168bff22;transition:.25s}
-    .card:hover{transform:translateY(-9px) rotateX(4deg);box-shadow:0 0 28px #08baffaa}
-    .card .emoji{font-size:2.5rem;filter:drop-shadow(0 0 9px #00baff)}
-    .card h3{margin:10px 0 5px;font-size:1.08rem}
-    .card p{font-size:.9rem;color:var(--muted)}
-    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}
-    .about-visual{min-height:300px;border-radius:26px;border:2px solid var(--gold);display:grid;place-items:center;
-      background:radial-gradient(circle,#1256a7,#07132e 68%);box-shadow:0 0 25px #ffbd2355,inset 0 0 35px #148dff55}
-    .about-visual .cube{font-size:6rem;text-shadow:0 8px 0 #082451,0 0 28px #18baff;transform:rotate(-8deg)}
-    .about-copy h2{font-size:2.6rem;margin-bottom:12px}.about-copy h2 span{color:var(--gold)}
-    .about-copy p{color:var(--muted);margin-bottom:17px}
-    .ticks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
-    .ticks div{font-weight:700}.ticks b{color:var(--gold);margin-right:8px}
-    .portfolio{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-    .project{min-height:160px;padding:20px;border-radius:18px;text-align:center;display:flex;flex-direction:column;justify-content:center;
-      background:linear-gradient(145deg,#0c3670,#071329);border:1px solid #168dff;box-shadow:0 0 16px #007dff55}
-    .project .emoji{font-size:2.6rem}.project h3{margin-top:8px}
-    .project p{font-size:.85rem;color:var(--muted)}
-    .contact-box{display:grid;grid-template-columns:1fr 1fr;gap:25px;padding:30px;border-radius:25px;
-      border:1px solid #13baff;background:linear-gradient(145deg,#102e61,#07142e);box-shadow:0 0 28px #007dff55}
-    .contact-box h3{font-size:1.8rem;margin-bottom:10px}.contact-box p{color:var(--muted);margin:8px 0}
-    .wa{background:linear-gradient(135deg,#11ef83,#00a94d);color:#042416;border:1px solid #a5ffd1;
-      box-shadow:0 0 24px #00e67688,0 5px 0 #08733b}
-    footer{border-top:1px solid #14599a;text-align:center;padding:25px 15px;color:#9db2d4;background:#030817}
-    footer strong{color:white} .footer-links{display:flex;justify-content:center;flex-wrap:wrap;gap:18px;margin:10px 0}
-    .urdu{font-family:Arial,sans-serif;color:#b9d6ff}
-    @media(max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}.portfolio{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr;text-align:center}.hero p{margin-left:auto;margin-right:auto}.actions{justify-content:center}.hero-art{min-height:380px}.about-grid{grid-template-columns:1fr}.contact-box{grid-template-columns:1fr}}
-    @media(max-width:650px){
-      .nav{padding:10px 15px}.brand{font-size:1.65rem}.brand-mark{width:30px}
-      .menu-btn{display:block}.navlinks{display:none;position:absolute;top:65px;left:12px;right:12px;padding:14px;
-        flex-direction:column;background:#07132d;border:1px solid #168dff;border-radius:15px;box-shadow:0 10px 30px #000}
-      .navlinks.open{display:flex}.navlinks a{width:100%;text-align:center}
-      .topline{font-size:.72rem}.hero{padding-top:45px;min-height:unset}.hero-art{min-height:330px}
-      .logo-stage{height:220px}.logo-stage strong{font-size:4rem}
-      section{padding:55px 0}.wrap{padding:0 16px}.cards{gap:12px}.card{padding:18px 10px;min-height:175px}
-      .ticks{grid-template-columns:1fr}.contact-box{padding:22px}
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AKS Digital Marketing</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080d1b;color:#fff;
+ font-family:Arial,sans-serif;padding:20px
+}
+.container{
+ max-width:650px;margin:auto;
+ background:#111b32;padding:22px;
+ border-radius:18px;border:1px solid #293b5c
+}
+h1{color:#ffbd40;text-align:center}
+p{color:#b9c5d9}
+textarea,input,button{
+ width:100%;padding:14px;margin:9px 0;
+ border-radius:9px;border:1px solid #42516c;
+ font-size:16px
+}
+textarea,input{background:#091326;color:white}
+button{
+ background:#ffad32;color:#111;
+ font-weight:bold;border:0;cursor:pointer
+}
+.secondary{background:#263957;color:white}
+#status{padding:14px;background:#091326;border-radius:9px}
+</style>
 </head>
 <body>
-  <div class="topline">🌐 INTERNATIONAL DIGITAL MARKETING &nbsp; | &nbsp; WHATSAPP 03333997576 &nbsp; | &nbsp; 24/7 ONLINE</div>
-  <header>
-    <nav class="nav">
-      <a class="brand" href="#home" aria-label="AKS home"><span class="brand-mark">✦</span><span>AKS</span></a>
-      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
-      <div class="navlinks" id="navLinks">
-        <a class="active" href="#home">⌂ Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#portfolio">Portfolio</a><a href="#contact">Contact</a>
-      </div>
-    </nav>
-  </header>
+<div class="container">
+<h1>AKS Digital Marketing</h1>
+<p>SMS Management Dashboard</p>
 
-  <main>
-    <section class="wrap hero" id="home">
-      <div>
-        <div class="eyebrow">✦ International Digital Marketing</div>
-        <h1>WELCOME TO <span>AKS</span></h1>
-        <p>Your success is our mission. Build your online presence with creative design, smart digital strategies and professional marketing solutions.</p>
-        <div class="actions">
-          <a class="btn" href="#services">Explore Services <span>➜</span></a>
-          <a class="btn secondary" href="#contact">Contact Us</a>
-        </div>
-        <p class="urdu" style="margin-top:22px">آپ کے کاروبار کی آن لائن ترقی کے لیے ڈیجیٹل سروسز</p>
-      </div>
-      <div class="hero-art" aria-label="3D AKS logo illustration">
-        <div class="orbit"></div><div class="globe">🌐</div>
-        <div class="logo-stage"><strong>AKS</strong><small>DIGITAL MARKETING</small></div>
-        <div class="social-orbs"><span>f</span><span>▶</span><span>◎</span><span>♪</span></div>
-      </div>
-    </section>
+<h3>Mobile Numbers</h3>
+<textarea id="numbers" rows="7"
+placeholder="One mobile number per line&#10;+923001234567"></textarea>
 
-    <section id="services">
-      <div class="wrap">
-        <div class="section-title"><h2>OUR <span>SERVICES</span></h2><p>Complete digital solutions for your business growth</p></div>
-        <div class="cards">
-          <article class="card"><div class="emoji">🔎</div><h3>SEO Services</h3><p>Improve your website's search visibility.</p></article>
-          <article class="card"><div class="emoji">💻</div><h3>Website Design</h3><p>Modern, responsive website experiences.</p></article>
-          <article class="card"><div class="emoji">📣</div><h3>Social Media</h3><p>Build your brand and connect with people.</p></article>
-          <article class="card"><div class="emoji">🎨</div><h3>Graphic Design</h3><p>Creative visuals for your business.</p></article>
-          <article class="card"><div class="emoji">📈</div><h3>Digital Ads</h3><p>Campaign planning and online promotion.</p></article>
-        </div>
-      </div>
-    </section>
+<h3>Message</h3>
+<textarea id="message" rows="5"
+placeholder="Write your SMS message here"></textarea>
 
-    <section id="about">
-      <div class="wrap about-grid">
-        <div class="about-visual"><div class="cube">✦ AKS</div></div>
-        <div class="about-copy">
-          <div class="eyebrow">Who we are</div><h2>ABOUT <span>AKS</span></h2>
-          <p>AKS Digital Marketing shares creative digital services for businesses and individuals. Our goal is to help present your brand clearly and professionally online.</p>
-          <div class="ticks"><div><b>✓</b> Creative solutions</div><div><b>✓</b> Modern design</div><div><b>✓</b> Mobile-friendly layouts</div><div><b>✓</b> Clear communication</div></div>
-        </div>
-      </div>
-    </section>
+<button onclick="prepare()">Prepare SMS List</button>
 
-    <section id="portfolio">
-      <div class="wrap">
-        <div class="section-title"><h2>OUR <span>PORTFOLIO</span></h2><p>Example project categories — replace these with your real work</p></div>
-        <div class="portfolio">
-          <article class="project"><div class="emoji">🛍️</div><h3>E-Commerce</h3><p>Online store design</p></article>
-          <article class="project"><div class="emoji">🏢</div><h3>Business Website</h3><p>Company web presence</p></article>
-          <article class="project"><div class="emoji">🍽️</div><h3>Restaurant</h3><p>Food business showcase</p></article>
-          <article class="project"><div class="emoji">📊</div><h3>Marketing</h3><p>Digital campaign visuals</p></article>
-        </div>
-      </div>
-    </section>
+<div id="status">Waiting for numbers...</div>
 
-    <section id="contact">
-      <div class="wrap">
-        <div class="section-title"><h2>CONTACT <span>US</span></h2><p>Let's talk about your next project</p></div>
-        <div class="contact-box">
-          <div><h3>Let's Work Together</h3><p>📱 WhatsApp: <strong>03333997576</strong></p><p>📍 Pakistan</p><p>🌐 International Digital Marketing</p></div>
-          <div><h3>Chat with AKS</h3><p>For service details and project enquiries, contact us on WhatsApp.</p><a class="btn wa" href="https://wa.me/923333997576?text=Assalam-o-Alaikum%2C%20I%20want%20to%20know%20about%20AKS%20services." target="_blank" rel="noopener">☘ WhatsApp Now&nbsp; ➜</a></div>
-        </div>
-      </div>
-    </section>
-  </main>
+<button class="secondary" onclick="downloadCSV()">
+Download SMS List
+</button>
 
-  <footer>
-    <strong>✦ AKS | Digital Marketing</strong>
-    <div class="footer-links"><a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#portfolio">Portfolio</a><a href="#contact">Contact</a></div>
-    <small>© <span id="year"></span> AKS Digital Marketing. All rights reserved.</small>
-  </footer>
-  <script>
-    const menuBtn = document.getElementById('menuBtn');
-    const navLinks = document.getElementById('navLinks');
-    menuBtn.addEventListener('click', () => {
-      const open = navLinks.classList.toggle('open');
-      menuBtn.setAttribute('aria-expanded', String(open));
-    });
-    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-      navLinks.classList.remove('open');
-      menuBtn.setAttribute('aria-expanded', 'false');
-    }));
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
+</div>
+
+<script>
+let recipients=[];
+
+function prepare(){
+ const raw=document.getElementById('numbers').value;
+ const message=document.getElementById('message').value.trim();
+
+ if(!message){
+  alert('Please enter a message');
+  return;
+ }
+
+ recipients=[...new Set(raw.split(/\n|,|;/)
+ .map(x=>x.trim()).filter(x=>/^\+?[0-9]{10,15}$/.test(x)))];
+
+ document.getElementById('status').innerHTML=
+ 'Valid numbers: '+recipients.length+
+ '<br>Message prepared: '+(message.length)+' characters'+
+ '<br><br>SMS sending requires a secure TextBee backend connection.';
+}
+
+function downloadCSV(){
+ if(!recipients.length){
+  alert('Prepare your number list first');
+  return;
+ }
+ const csv='Mobile Number\n'+recipients.join('\n');
+ const blob=new Blob([csv],{type:'text/csv'});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement('a');
+ a.href=url;
+ a.download='aks-sms-list.csv';
+ a.click();
+ URL.revokeObjectURL(url);
+}
+</script>
 </body>
 </html>
